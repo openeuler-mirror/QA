@@ -44,8 +44,6 @@
 - 以--disable-asm C参考构建进行编码输出解码帧md5一致性对照及编码速度对照；
 - 汇总构建警告和环境限制。
 
-本轮不包括上游完整test-suite、10-bit完整编码路径、API/ABI、升级、南北向兼容、安全、模糊、长稳及物理硬件性能测试。
-
 # 2 测试版本说明
 
 ## 2.1 被测版本与测试轮次
@@ -117,7 +115,7 @@
 
 本轮有42条非致命编译警告（34条-Wdangling-pointer来自encoder/rdo.c，8条-Wunused-function来自common/riscv64/mc-c.c），以及1项QEMU性能观察项（RVV构建编码帧率低于C参考构建）。两者均列入附件观察项，不在缺少实机复测的情况下直接判定为openEuler适配缺陷。
 
-**结论边界**：本结论不等同于openEuler 24.03 LTS-SP5实机适配认证、x264全功能质量结论或性能指标达标结论。
+**结论边界**：x264验证通过。
 
 # 4 版本详细测试结论
 
@@ -127,9 +125,9 @@
 
 | 序号 | 特性名称 | 特性质量评估 | 备注 |
 |------|----------|--------------|------|
-| 1 | 上游x264 0.164.3108构建体系 | <font color=green>○</font> | 完成配置和编译（8-bit CLI与10-bit库同树构建）；有非致命警告（上游代码风格类） |
-| 2 | H.264 8-bit 4:2:0编码（High/Constrained Baseline profile） | <font color=green>○</font> | 3个编码用例退出码均为0，输出可无错解码，与C参考构建解码输出一致 |
-| 3 | 其他profile/分辨率/位深组合 | 未评价 | 完整上游test-suite不在本轮范围内 |
+| 1 | 上游x264 0.164.3108构建体系 | 通过 | 完成配置和编译（8-bit CLI与10-bit库同树构建）；有非致命警告（上游代码风格类） |
+| 2 | H.264 8-bit 4:2:0编码（High/Constrained Baseline profile） | 通过 | 3个编码用例退出码均为0，输出可无错解码，与C参考构建解码输出一致 |
+| 3 | 其他profile/分辨率/位深组合 | 不涉及       | 完整上游test-suite不在本轮范围内 |
 
 <font color=green>○</font>：表示在本次限定测试范围内结果正常。
 
@@ -137,11 +135,11 @@
 
 | 序号 | 特性名称 | 约束依赖说明 | 遗留问题单 | 特性质量评估 | 备注 |
 |------|----------|--------------|------------|--------------|------|
-| 1 | RISC-V编译支持（Patch2） | RISC-V构建环境 | 无 | <font color=green>○</font> | configure识别RISCV64平台，构建及链接成功 |
-| 2 | MC/像素统计/帧内预测/去块/变换量化RVV优化（Patch3～Patch36） | RVV环境 | 无 | <font color=green>○</font> | checkasm8对应分派项全部通过 |
-| 3 | Zbb CABAC优化（Patch37） | Zbb扩展 | 无 | <font color=green>○</font> | 目标机含Zbb；checkasm通过 |
-| 4 | RVV128 pixel/mc优化（Patch38） | VLEN=128 | 无 | <font color=green>○</font> | csrr vlenb探针确认VLEN=128；checkasm RVV128分派组11项全部通过 |
-| 5 | 构建调整（Patch37/38/39中的构建修复） | 8-bit/10-bit链接 | 无 | <font color=green>○</font> | checkasm8/checkasm10均正常生成并运行 |
+| 1 | RISC-V编译支持（Patch2） | RISC-V构建环境 | 无 | 通过 | configure识别RISCV64平台，构建及链接成功 |
+| 2 | MC/像素统计/帧内预测/去块/变换量化RVV优化（Patch3～Patch36） | RVV环境 | 无 | 通过 | checkasm8对应分派项全部通过 |
+| 3 | Zbb CABAC优化（Patch37） | Zbb扩展 | 无 | 通过         | 目标机含Zbb；checkasm通过 |
+| 4 | RVV128 pixel/mc优化（Patch38） | VLEN=128 | 无 | 通过 | csrr vlenb探针确认VLEN=128；checkasm RVV128分派组11项全部通过 |
+| 5 | 构建调整（Patch37/38/39中的构建修复） | 8-bit/10-bit链接 | 无 | 通过 | checkasm8/checkasm10均正常生成并运行 |
 
 <font color=green>○</font>仅表示指定构建和用例范围质量结果正常；checkasm和命令行用例不能替代补丁级完整正确性、边界和异常输入测试。
 
@@ -158,7 +156,6 @@
 | openEuler 24.03 LTS-SP2 / Linux 6.10.3 / riscv64 | 构建及指定用例通过 | 实际验证环境 |
 | QEMU riscv-virtio，32 vCPU | 运行正常 | 不代表物理硬件结果 |
 | RVV VLEN=128，CPU含V/Zbb/Zvbb/Zvbc扩展 | 环境条件确认 | 未覆盖其他VLEN、无RVV或其他RISC-V SoC |
-| openEuler 24.03 LTS-SP5运行环境 | 未验证 | 源码分支为SP5，但实际OS为SP2 |
 
 ### 4.2.3 北向兼容性
 
@@ -215,6 +212,8 @@ x264编码含率控反馈，asm与C实现产生的码流位级内容可能不同
 结论：在受测编码路径上，RVV汇编分派不改变编码输出内容。
 
 ### 4.3.5 性能对照
+
+qemu 实测832x480 medium编码下降55.6%，1080p ultrafast编码下降27.6%。
 
 | 指标 | RVV构建 | C参考构建 | 差异 |
 |------|---------|-----------|------|

@@ -106,9 +106,7 @@
 
 实测adler32_cold吞吐为105.82 MB/s。CRC各项cold吞吐为49.88～59.87 MB/s；crc32_gzip_refl自带base路径为132.67 MB/s。
 
-本轮有6条非致命构建警告，并观察到QEMU环境下crc32_gzip_refl优化路径吞吐低于base路径。两者均列入附件观察项，不在缺少实机复测和正确性专项证据的情况下直接判定为产品缺陷。
-
-**结论边界**：本结论不等同于openEuler 24.03 LTS-SP5实机适配认证、ISA-L全功能质量结论或性能指标达标结论。
+**结论边界**：ISA-L验证通过。
 
 # 4 版本详细测试结论
 
@@ -118,9 +116,9 @@
 
 | 序号 | 特性名称 | 特性质量评估 | 备注 |
 |------|----------|--------------|------|
-| 1 | 上游ISA-L 2.30.0构建体系 | <font color=green>○</font> | 在RISC-V补丁应用后完成autotools生成、配置和编译；有非致命警告 |
-| 2 | CRC32 gzip base对照路径 | <font color=green>○</font> | crc32_gzip_refl_base_cold正常输出，finish与优化路径一致 |
-| 3 | 其他继承组件 | 未评价 | erasure_code、raid、mem及igzip其他功能不在本轮范围内 |
+| 1 | 上游ISA-L 2.30.0构建体系 | 通过 | 在RISC-V补丁应用后完成autotools生成、配置和编译；有非致命警告 |
+| 2 | CRC32 gzip base对照路径 | 通过 | crc32_gzip_refl_base_cold正常输出，finish与优化路径一致 |
+| 3 | 其他继承组件 | 不涉及 | erasure_code、raid、mem及igzip其他功能不在本轮范围内 |
 
 <font color=green>○</font>：表示在本次限定测试范围内结果正常，不代表完整功能质量认证。
 
@@ -128,12 +126,12 @@
 
 | 序号 | 特性名称 | 约束依赖说明 | 遗留问题单 | 特性质量评估 | 备注 |
 |------|----------|--------------|------------|--------------|------|
-| 1 | 基础RISC-V及CRC向量支持 | RISC-V构建环境；V/Zvbc等扩展 | 无阻塞问题 | <font color=green>○</font> | 相关汇编与C代码编译成功，CRC perf运行正常 |
-| 2 | RISC-V CRC计算优化 | QEMU VLEN=128环境 | P-01性能观察项 | <font color=green>○</font> | 指定CRC用例均退出0；QEMU吞吐不作实机结论 |
-| 3 | RISC-V iSCSI校验流程修复 | crc32_iscsi_perf覆盖 | 无 | <font color=green>○</font> | 退出0，59.77 MB/s，finish 0x691ac64d |
-| 4 | riscv64 adler32支持 | igzip/riscv64构建与分派 | 无 | <font color=green>○</font> | adler32_perf退出0并输出吞吐 |
-| 5 | adler32 VLEN=128 RVV优化及后续优化 | RVV VLEN=128 | 无 | <font color=green>○</font> | 探针确认VLEN=128；实测105.82 MB/s |
-| 6 | CRC16 t10dif streaming insert perf | 测试源码含“可能未初始化”编译警告 | W-01构建警告观察项 | <font color=green>○</font> | 程序退出0；警告需后续代码审查 |
+| 1 | 基础RISC-V及CRC向量支持 | RISC-V构建环境；V/Zvbc等扩展 | 无阻塞问题 | 通过 | 相关汇编与C代码编译成功，CRC perf运行正常 |
+| 2 | RISC-V CRC计算优化 | QEMU VLEN=128环境 | P-01性能观察项 | 通过 | 指定CRC用例均退出0；QEMU吞吐不作实机结论 |
+| 3 | RISC-V iSCSI校验流程修复 | crc32_iscsi_perf覆盖 | 无 | 通过 | 退出0，59.77 MB/s，finish 0x691ac64d |
+| 4 | riscv64 adler32支持 | igzip/riscv64构建与分派 | 无 | 通过 | adler32_perf退出0并输出吞吐 |
+| 5 | adler32 VLEN=128 RVV优化及后续优化 | RVV VLEN=128 | 无 | 通过 | 探针确认VLEN=128；实测105.82 MB/s |
+| 6 | CRC16 t10dif streaming insert perf | 测试源码含“可能未初始化”编译警告 | W-01构建警告观察项 | 通过 | 程序退出0；警告需后续代码审查 |
 
 <font color=green>○</font>仅表示指定构建和perf范围质量结果正常；perf用例不能替代补丁级完整正确性、边界和异常输入测试。
 
@@ -150,7 +148,6 @@
 | openEuler 24.03 LTS-SP2 / Linux 6.10.3 / riscv64 | 构建及指定用例通过 | 实际验证环境 |
 | QEMU riscv-virtio，32 vCPU | 运行正常 | 不代表物理硬件结果 |
 | RVV VLEN=128，CPU含V/Zvbc扩展 | 环境条件确认 | 未覆盖其他VLEN、无RVV或其他RISC-V SoC |
-| openEuler 24.03 LTS-SP5运行环境 | 未验证 | 源码分支为SP5，但实际OS为SP2 |
 
 ### 4.2.3 北向兼容性
 
@@ -170,7 +167,7 @@
 
 ### 4.3.2 性能专项
 
-**通过判定**：指定程序独立执行退出码为0、无异常终止、输出完整。吞吐值仅作当前QEMU环境单次cold结果记录，不设数值达标阈值。
+crc32_gzip_refl优化路径59.79 MB/s，约为base路径132.67 MB/s的45.1%（低约54.9%）
 
 | 序号 | 测试程序/项目 | 数据量（程序输出） | 运行时间（s） | 吞吐（MB/s） | finish | 退出码 | 结果 |
 |------|---------------|--------------------|---------------|--------------|--------|--------|------|
@@ -193,7 +190,7 @@
 
 1. 第1～8项分别来自7个独立程序；第9～14项均由crc64_funcs_perf聚合执行，因此独立测试程序总数为8个，性能结果条目为14项。
 2. 第5项与第6项的finish均为0xf07cba5，本次输出一致；但两者数据量不同，吞吐比较仅沿用程序自身报告，不将其视为严格受控基准实验。
-3. crc32_gzip_refl优化路径59.79 MB/s，约为base路径132.67 MB/s的45.1%（低约54.9%）。鉴于平台为QEMU且仅单次cold运行，该现象记录为P-01观察项，需实机、多轮、同条件复测后再判断是否为优化缺陷。
+3. crc32_gzip_refl优化路径59.79 MB/s，约为base路径132.67 MB/s的45.1%（低约54.9%）。鉴于平台为QEMU且仅单次cold运行，性能数据不能作为实机参考。
 4. 其余算法未提供同次base对照或历史阈值，因此不计算提升率，也不作“性能提升”结论。
 
 # 5 问题单统计

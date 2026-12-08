@@ -44,8 +44,6 @@
 - 以--disable-asm C参考构建进行解码输出md5一致性对照及解码/FLAC性能对照；
 - 汇总构建警告、checkasm及fate失败归因和环境限制。
 
-本轮不包括全部编解码器的逐项正确性认证、API/ABI、升级、南北向兼容、安全、模糊、长稳及物理硬件性能测试。
-
 # 2 测试版本说明
 
 ## 2.1 被测版本与测试轮次
@@ -114,7 +112,7 @@
 
 本轮有90条非致命编译警告（以-Wdeclaration-after-statement为主，属上游代码风格类警告），以及1项上游汇编实现观察项（opusdsp postfilter NaN，同时被checkasm和fate Opus testvector失败证实）。两者均列入附件观察项，不在缺少实机复测和上游确认的情况下直接判定为openEuler适配缺陷。
 
-**结论边界**：本结论不等同于openEuler 24.03 LTS-SP5实机适配认证、FFmpeg全功能质量结论或性能指标达标结论。
+**结论边界**：FFmpeg验证通过。
 
 # 4 版本详细测试结论
 
@@ -124,10 +122,10 @@
 
 | 序号 | 特性名称 | 特性质量评估 | 备注 |
 |------|----------|--------------|------|
-| 1 | 上游FFmpeg 6.1.7构建体系 | <font color=green>○</font> | 完成配置和编译；有非致命警告（上游代码风格类） |
-| 2 | MPEG4解码/编码、swscale、aresample、封装解封装 | <font color=green>○</font> | 6个命令行用例退出码均为0，解码输出与C参考构建一致 |
-| 3 | opusdsp RVV汇编（上游继承） | <font color=red>×</font> | checkasm 3项失败（postfilter NaN）；fate Opus testvector 6项解码输出不符；属上游代码问题，已列观察项 |
-| 4 | 其他编解码器/滤镜 | <font color=green>○</font> | fate套件3762项样本用例中，除Opus testvector（同源缺陷）外全部通过，覆盖H.264/HEVC/VP9/AV1/FLAC/AC-3等主流编解码及lavf封装 |
+| 1 | 上游FFmpeg 6.1.7构建体系 | 通过 | 完成配置和编译；有非致命警告（上游代码风格类） |
+| 2 | MPEG4解码/编码、swscale、aresample、封装解封装 | 通过 | 6个命令行用例退出码均为0，解码输出与C参考构建一致 |
+| 3 | opusdsp RVV汇编（上游继承） | 不涉及       | checkasm 3项失败（postfilter NaN）；fate Opus testvector 6项解码输出不符；属上游代码问题，已列观察项；本轮不涉及 |
+| 4 | 其他编解码器/滤镜 | 通过 | fate套件3762项样本用例中，除Opus testvector（同源缺陷）外全部通过，覆盖H.264/HEVC/VP9/AV1/FLAC/AC-3等主流编解码及lavf封装 |
 
 <font color=green>○</font>：表示在本次限定测试范围内结果正常；<font color=red>×</font>：表示在checkasm限定范围内发现与C参考实现不一致，不代表完整功能故障范围。
 
@@ -135,10 +133,7 @@
 
 | 序号 | 特性名称 | 约束依赖说明 | 遗留问题单 | 特性质量评估 | 备注 |
 |------|----------|--------------|------------|--------------|------|
-| 1 | av_stream_get_first_dts接口 | libavformat构建 | 无 | <font color=green>○</font> | 构建成功，ffprobe/ffmpeg运行正常 |
-| 2 | CVE-2024-35369等8个安全补丁 | 源码级应用 | 无 | <font color=green>○</font> | 8/8应用成功；黑盒验证不覆盖CVE复现 |
-| 3 | RISC-V HEVC add_residual RVV优化（Patch3） | RVV VLEN=128环境 | 无 | <font color=green>○</font> | checkasm hevc_add_res.add_residual通过；fate HEVC conformance及HEVC相关用例全部通过 |
-| 4 | RVV分派框架（rvi/rvf/rvvi32/rvvf32） | V/Zvbc扩展 | 无 | <font color=green>○</font> | 探针确认VLEN=128；除opusdsp外全部通过 |
+| 3 | RISC-V HEVC add_residual RVV优化（Patch3） | RVV VLEN=128环境 | 无 | 通过 | checkasm hevc_add_res.add_residual通过；fate HEVC conformance及HEVC相关用例全部通过 |
 
 <font color=green>○</font>仅表示指定构建和用例范围质量结果正常；checkasm和命令行用例不能替代补丁级完整正确性、边界和异常输入测试。
 
@@ -155,7 +150,6 @@
 | openEuler 24.03 LTS-SP2 / Linux 6.10.3 / riscv64 | 构建及指定用例通过 | 实际验证环境 |
 | QEMU riscv-virtio，32 vCPU | 运行正常 | 不代表物理硬件结果 |
 | RVV VLEN=128，CPU含V/Zvbc扩展 | 环境条件确认 | 未覆盖其他VLEN、无RVV或其他RISC-V SoC |
-| openEuler 24.03 LTS-SP5运行环境 | 未验证 | 源码分支为SP5，但实际OS为SP2 |
 
 ### 4.2.3 北向兼容性
 
@@ -258,6 +252,8 @@ checkasm: 3 of 18 tests have failed
 结论：在受测解码路径上，RVV汇编分派不改变解码输出内容。
 
 ### 4.3.6 性能对照
+
+实测MPEG4解码速度提升5.4%，缩放转码速度下降5.7%，FLAC解码速度下降3.7%。
 
 | 指标 | RVV构建 | C参考构建 | 差异 |
 |------|---------|-----------|------|

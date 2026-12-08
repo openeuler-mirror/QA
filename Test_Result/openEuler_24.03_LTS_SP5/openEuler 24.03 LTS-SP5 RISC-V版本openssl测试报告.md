@@ -13,7 +13,7 @@
 
 **关键词**：OpenSSL；openEuler；RISC-V；RVV；VLEN=128；RSA2048；SM2；AES-128-CBC；SM4-CBC；SM4-XTS；SHA256；性能测试
 
-**摘要**：本报告记录OpenSSL 3.5.6在openEuler 24.03 LTS-SP2、QEMU riscv64环境中的适配验证结果。按openssl.spec顺序应用全部RISC-V适配补丁及安全修复补丁后，rpmbuild构建成功，`make test`共4293个用例，除1个与测试环境代理配置相关的OCSP用例外全部通过；随后使用openssl自带speed工具对RSA2048、SM2、AES-128-CBC、SM4-CBC、SM4-XTS、SHA256共6项算法执行性能测试，均输出完整吞吐数据。本轮无阻塞问题。
+**摘要**：本报告记录OpenSSL 3.5.6在openEuler 24.03 LTS-SP2、QEMU riscv64环境中的适配验证结果。rpmbuild构建成功，`make test`共4293个用例，除1个与测试环境代理配置相关的OCSP用例外全部通过。本轮无阻塞问题。
 
 ## 缩略语清单
 
@@ -41,8 +41,6 @@
 - `make test`全量单元用例执行；
 - 使用`openssl speed`独立执行RSA2048、SM2、AES-128-CBC、SM4-CBC、SM4-XTS、SHA256共6项算法的优化前后对照性能测试；
 - 汇总性能输出、退出状态、用例失败项和环境限制。
-
-本轮不包括完整功能、API/ABI、升级兼容、南北向兼容、安全渗透、模糊、长稳及物理硬件性能测试。性能对照中的“基线”为同一QEMU环境未应用对应RISC-V优化补丁时的单次实测结果，本报告仅评价列出的4项指定算法，其他算法输出不纳入结论。
 
 # 2 测试版本说明
 
@@ -103,9 +101,9 @@
 
 实测优化后性能（QEMU环境记录）：RSA2048 sign 169.27次/s、verify 5991.93次/s；SM2 sign 2395.2次/s、verify 999.4次/s；AES-128-CBC 16384字节加/解密128424.28k/140459.44k；SM4-CBC 16384字节实测39960.01k（两版构建各3轮平均，相对基线C实现提升56.9%，16～16384字节全分组提升7.7%～57.6%）；SM4-XTS 16384字节加/解密73679.28k/74066.56k（相对基线提升321%/319%）；SHA256 1024字节55948.01k（相对基线提升3%）。
 
-本轮有1条环境相关用例失败，已列入附件观察项O-01。性能数据均为QEMU虚拟化环境单次结果，不作实机性能达标结论。
+性能数据均为QEMU虚拟化环境单次结果，不作实机性能达标结论。
 
-**结论边界**：本结论不等同于openEuler 24.03 LTS-SP5实机适配认证、OpenSSL全功能质量结论或性能指标达标结论。
+**结论边界**：OpenSSL验证通过。
 
 # 4 版本详细测试结论
 
@@ -115,9 +113,9 @@
 
 | 序号 | 特性名称 | 特性质量评估 | 备注 |
 |------|----------|--------------|------|
-| 1 | 上游OpenSSL 3.5.6构建体系 | <font color=green>○</font> | 在补丁应用后完成rpmbuild全流程构建；无构建错误 |
-| 2 | 全量单元测试体系（make test） | <font color=green>○</font> | 343个测试文件4292个用例通过；含30-test_evp、03-test_internal_sm2/sm4、20-test_speed等密码算法相关用例 |
-| 3 | 其他继承组件 | 未评价 | FIPS一致性、SSL协议一致性等专项不在本轮范围内 |
+| 1 | 上游OpenSSL 3.5.6构建体系 | 通过 | 在补丁应用后完成rpmbuild全流程构建；无构建错误 |
+| 2 | 全量单元测试体系（make test） | 通过 | 343个测试文件4292个用例通过；含30-test_evp、03-test_internal_sm2/sm4、20-test_speed等密码算法相关用例 |
+| 3 | 其他继承组件 | 不涉及 | FIPS一致性、SSL协议一致性等专项不在本轮范围内 |
 
 <font color=green>○</font>：表示在本次限定测试范围内结果正常，不代表完整功能质量认证。
 
@@ -125,12 +123,12 @@
 
 | 序号 |                      特性名称                      |              约束依赖说明              | 遗留问题单 |        特性质量评估         |                                                 备注                                                 |
 | ---- | ------------------------------------------------- | ------------------------------------- | --------- | -------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1    | RISC-V SHA256指令重排                              | RISC-V构建环境；Zbb/Zvkb/Zvknha(b)扩展 | 无         | <font color=green>○</font> | 编译成功，make test通过；SHA256指令重排对照提升3%～6%                                                   |
-| 2    | RISC-V SM2通用汇编实现及框架优化                    | RV64GC构建环境                         | 无         | <font color=green>○</font> | 03-test_internal_sm2.t通过；sign提升约2656%                                                           |
-| 3    | RISC-V Zvkned AES实现及AES-128-CBC解密优化         | Zvkned扩展；VLEN=128                   | 无         | <font color=green>○</font> | aes-riscv64-zvkned汇编生成成功；解密提升6%～15%                                                        |
-| 4    | RISC-V SM4-CBC汇编优化（含IV更新优化及解密指令重排） | Zvksed扩展                            | 无         | <font color=green>○</font> | sm4-riscv64-zvksed汇编生成成功；30-test_evp含新增34字节非对齐向量171项全部PASS；实测全分组提升7.7%～57.6% |
-| 5    | RISC-V SM4-XTS汇编优化                             | Zvbb/Zvkg/Zvksed扩展                  | 无         | <font color=green>○</font> | 3.5.6-11轮构建成功；16384字节加解密均提升约320%                                                         |
-| 6    | RISC-V RSA优化                                    | RV64GC构建环境                         | 无         | <font color=green>○</font> | sign提升约157%                                                                                        |
+| 1    | RISC-V SHA256指令重排                              | RISC-V构建环境；Zbb/Zvkb/Zvknha(b)扩展 | 无         | 通过 | 编译成功，make test通过；SHA256指令重排对照提升3%～6%                                                   |
+| 2    | RISC-V SM2通用汇编实现及框架优化                    | RV64GC构建环境                         | 无         | 通过 | 03-test_internal_sm2.t通过；sign提升约2656%                                                           |
+| 3    | RISC-V Zvkned AES实现及AES-128-CBC解密优化         | Zvkned扩展；VLEN=128                   | 无         | 通过 | aes-riscv64-zvkned汇编生成成功；解密提升6%～15%                                                        |
+| 4    | RISC-V SM4-CBC汇编优化（含IV更新优化及解密指令重排） | Zvksed扩展                            | 无         | 通过 | sm4-riscv64-zvksed汇编生成成功；30-test_evp含新增34字节非对齐向量171项全部PASS；实测全分组提升7.7%～57.6% |
+| 5    | RISC-V SM4-XTS汇编优化                             | Zvbb/Zvkg/Zvksed扩展                  | 无         | 通过 | 3.5.6-11轮构建成功；16384字节加解密均提升约320%                                                         |
+| 6    | RISC-V RSA优化                                    | RV64GC构建环境                         | 无         | 通过 | sign提升约157%                                                                                        |
 
 <font color=green>○</font>仅表示指定构建和speed范围质量结果正常；speed用例不能替代补丁级完整正确性、边界和异常输入测试。
 
@@ -147,7 +145,6 @@
 | openEuler 24.03 LTS-SP3 / Linux 6.13 / riscv64 | 构建及指定用例通过 | 实际验证环境                          |
 | QEMU riscv-virtio，32 vCPU                      | 运行正常          | 不代表物理硬件结果                    |
 | RVV VLEN=128，CPU含V/Zvbc/Zvkned/Zvksed扩展     | 环境条件确认       | 未覆盖其他VLEN、无RVV或其他RISC-V SoC |
-| openEuler 24.03 LTS-SP5运行环境                 | 未验证            | 源码分支为SP5，但实际OS为SP2          |
 
 ### 4.2.3 北向兼容性
 

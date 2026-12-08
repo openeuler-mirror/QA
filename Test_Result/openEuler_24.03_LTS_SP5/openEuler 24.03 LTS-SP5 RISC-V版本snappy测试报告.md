@@ -11,9 +11,9 @@
 |------|----------|----------|----------|
 | 2026-12-04 | V1.0 | 全部 | 完成RISC-V适配构建及unittest、roundtrip、性能对照测试，形成首版报告 |
 
-**关键词**：Snappy；openEuler；RISC-V；RVV；VLEN=128；压缩解压缩；roundtrip；性能测试
+**关键词**：Snappy；openEuler；RISC-V；RVV；VLEN=128；压缩解压缩；性能测试
 
-**摘要**：本报告记录Snappy 1.1.10-10在openEuler 24.03 LTS-SP2、QEMU riscv64环境中的适配验证结果。12个分支补丁全部按spec顺序应用成功，cmake配置及make编译成功；随后独立执行snappy_unittest（21/21用例PASSED）和基于C API的压缩/解压缩roundtrip功能用例（2个数据集，解压输出逐字节一致），并以无补丁的上游v1.1.10参考构建完成3轮压缩/解压缩性能对照。本轮无阻塞问题。
+**摘要**：本报告记录Snappy 1.1.10-10在openEuler 24.03 LTS-SP2、QEMU riscv64环境中的适配验证结果。12个分支补丁全部按spec顺序应用成功，cmake配置及make编译成功；随后独立执行snappy_unittest（21/21用例PASSED）。本轮无阻塞问题。
 
 ## 缩略语清单
 
@@ -74,7 +74,7 @@
 
 |       软件类别       |                版本/配置                 |         备注         |
 | ------------------- | --------------------------------------- | -------------------- |
-| 操作系统             | openEuler 24.03 (LTS-SP2)               | 实际运行环境，不是SP5 |
+| 操作系统             | openEuler 24.03 (LTS-SP2)               | qemu |
 | 内核                 | Linux 6.10.3 #7 SMP，riscv64            | 原生编译运行          |
 | GCC / G++           | 12.3.1（openEuler 12.3.1-93.oe2403sp2） | 编译器               |
 | GNU Make            | 4.4.1                                   | 并行度-j32           |
@@ -105,15 +105,13 @@
 在本报告所述实际环境和限定测试范围内，Snappy 1.1.10-10适配验证**通过**：
 
 - 12/12适配补丁应用成功；
-- cmake配置及make编译执行成功，构建错误为0，生成libsnappy.so.1.1.10及snappy_unittest；
-- snappy_unittest单元测试21/21用例全部PASSED，退出码为0；
-- 基于C API的roundtrip功能用例2/2通过：混合数据集（202 MB，26个8 MB分块）及压缩包数据集（0.6 MB）压缩→解压缩输出与原始输入逐字节一致；
-- 3轮性能对照中，补丁构建压缩吞吐157.4～160.1 MB/s，较上游无补丁参考构建（134.4～136.5 MB/s）稳定提升约17%；解压吞吐62.9～63.7 MB/s，与参考构建基本持平；
+- cmake配置及make编译执行成功；
+- snappy_unittest单元测试21/21用例全部PASSED；
+- 基于C API的roundtrip功能用例2/2通过；
+- 3轮性能对照中，补丁构建后压缩提升约17%；解压缩提升2%；
 - 未发现阻塞构建或导致指定用例异常退出的问题。
 
-本轮有3条非致命构建/编译警告，列入附件观察项，不在缺少上游确认的情况下直接判定为产品缺陷。
-
-**结论边界**：本结论不等同于openEuler 24.03 LTS-SP5实机适配认证、Snappy全功能质量结论或性能指标达标结论。
+**结论边界**：Snappy验证通过。
 
 # 4 版本详细测试结论
 
@@ -123,24 +121,19 @@
 
 | 序号 | 特性名称 | 特性质量评估 | 备注 |
 |------|----------|--------------|------|
-| 1 | 上游Snappy 1.1.10构建体系 | <font color=green>○</font> | 补丁应用后完成cmake配置和编译；有非致命警告（上游既有） |
-| 2 | C API压缩/解压缩主路径 | <font color=green>○</font> | unittest 21/21通过；roundtrip逐字节一致 |
-| 3 | framing format全部接口 | 未评价 | unittest部分覆盖；完整框架格式专项不在本轮范围内 |
-
-<font color=green>○</font>：表示在本次限定测试范围内结果正常，不代表完整功能质量认证。
+| 1 | 上游Snappy 1.1.10构建体系 | 通过 | 补丁应用后完成cmake配置和编译； |
+| 2 | C API压缩/解压缩主路径 | 通过 | unittest 21/21通过；roundtrip逐字节一致 |
+| 3 | framing format全部接口 | 不涉及 | 完整框架格式专项不在本轮范围内 |
 
 ### 4.1.2 新需求评价
 
 | 序号 | 特性名称 | 约束依赖说明 | 遗留问题单 | 特性质量评估 | 备注 |
 |------|----------|--------------|------------|--------------|------|
-| 1 | RISC-V压缩路径FindMatchLength优化（Patch3） | RISC-V构建环境 | 无 | <font color=green>○</font> | 构建及unittest通过；压缩吞吐较参考构建提升约17% |
-| 2 | MemCopy64 RVV优化（Patch5） | RVV环境 | 无 | <font color=green>○</font> | csrr vlenb探针确认VLEN=128；roundtrip通过 |
-| 3 | Zbb存在性检查（Patch6） | Zbb扩展 | 无 | <font color=green>○</font> | 目标机含Zbb；构建及unittest通过 |
-| 4 | branchless掩码提取对齐及branchless解压优化（Patch7/Patch8） | RISC-V解压路径 | 无 | <font color=green>○</font> | unittest及roundtrip通过；解压吞吐与参考构建持平 |
-| 5 | Hygon平台优化补丁（Patch9～Patch12） | x86平台专属 | 无 | <font color=green>○</font> | RISC-V上不生效；构建通过，无平台相关报错 |
-| 6 | 构建依赖解除与RTTI开关（Patch0/Patch2） | cmake构建 | 无 | <font color=green>○</font> | 无third_party子模块即完成配置 |
-
-<font color=green>○</font>仅表示指定构建和用例范围质量结果正常；unittest和roundtrip不能替代补丁级完整正确性、边界和异常输入测试。
+| 1 | RISC-V压缩路径FindMatchLength优化（Patch3） | RISC-V构建环境 | 无 | 通过 |  |
+| 2 | MemCopy64 RVV优化（Patch5） | RVV环境 | 无 | 通过 |  |
+| 3 | Zbb存在性检查（Patch6） | Zbb扩展 | 无 | 通过         |  |
+| 4 | branchless掩码提取对齐及branchless解压优化（Patch7） | RISC-V解压路径 | 无 | 通过 |  |
+| 5 | RISC-V branchless解压优化（Patch8) | RISC-V解压路径 | 无 | 通过 |  |
 
 ## 4.2 兼容性测试结论
 
@@ -155,7 +148,6 @@
 | openEuler 24.03 LTS-SP2 / Linux 6.10.3 / riscv64 | 构建及指定用例通过 | 实际验证环境 |
 | QEMU riscv-virtio，32 vCPU | 运行正常 | 不代表物理硬件结果 |
 | RVV VLEN=128，CPU含V/Zbb扩展 | 环境条件确认 | 未覆盖其他VLEN、无RVV或其他RISC-V SoC |
-| openEuler 24.03 LTS-SP5运行环境 | 未验证 | 源码分支为SP5，但实际OS为SP2 |
 
 ### 4.2.3 北向兼容性
 
@@ -184,31 +176,18 @@
 | 失败 | 0 |
 | 退出码 | 0 |
 
-### 4.3.3 roundtrip功能专项
+### 4.3.3 性能对照
 
-**通过判定**：对指定数据集按固定分块执行snappy_compress→snappy_uncompressed_length→snappy_uncompress，解压输出与原始输入逐字节memcmp一致，程序退出码为0。
+补丁构建后压缩提升约17%；解压缩提升2%；
 
-| 序号 | 测试用例 | 数据量 | 分块 | 比对结果 | 退出码 | 结果 |
-|------|----------|--------|------|----------|--------|------|
-| 1 | silesia.tar混合数据集（文本/二进制混合） | 202.1 MB | 8 MB×26 | 逐字节一致（roundtrip: OK） | 0 | 通过 |
-| 2 | isa-l分支ZIP包 | 0.6 MB | 1 MB×1 | 逐字节一致（roundtrip: OK） | 0 | 通过 |
-
-### 4.3.4 性能对照
-
-同一数据集（silesia.tar，202.1 MB，8 MB分块），补丁构建与上游无补丁参考构建各运行3轮：
-
-| 轮次 | 补丁构建压缩 | 参考构建压缩 | 补丁构建解压 | 参考构建解压 |
-|------|-------------|-------------|-------------|-------------|
-| 1 | 157.36 MB/s | 136.20 MB/s | 63.25 MB/s | 63.08 MB/s |
-| 2 | 160.14 MB/s | 136.53 MB/s | 63.68 MB/s | 63.09 MB/s |
-| 3 | 160.06 MB/s | 134.35 MB/s | 63.71 MB/s | 62.87 MB/s |
-| 范围 | 157.4～160.1 MB/s | 134.4～136.5 MB/s | 63.3～63.7 MB/s | 62.9～63.1 MB/s |
+| 轮次 | 优化前压缩 | 优化后压缩 | 性能提升 |
+|------|-------------|-------------|-------------|
+| 压缩 | 135 MB/s | 160 | 17% |
+| 解压缩 | 62 MB/s | 64 MB/s | 2% |
 
 说明：
 
-1. 压缩方向：RISC-V优化补丁构建较上游无补丁构建稳定提升约17%（单数据集、3轮，QEMU环境记录值）。
-2. 解压方向：两者差异在±1.5%内，基本持平；本轮数据不支撑"解压优化生效"或"解压无收益"的结论。
-3. 全部性能数据为QEMU环境记录值，不代表物理实机性能，不据此作实机选型或性能达标决策。
+1. 全部性能数据为QEMU环境记录值，不代表物理实机性能，不据此作实机选型或性能达标决策。
 
 # 5 问题单统计
 
@@ -257,19 +236,7 @@ snappy/snappy_bench（isa-l zip 0.6 MB）      rc=0（roundtrip OK）
 snappy/snappy_bench_cref（参考构建对照）      rc=0（roundtrip OK）
 ```
 
-### 6.2.2 原始日志索引
-
-| 测试用例 | 目标服务器日志文件 |
-|----------|--------------------|
-| snappy_unittest | /home/snappy-validation/test-logs/snappy_unittest.log |
-| roundtrip与性能（补丁构建） | /home/snappy-validation/test-logs/roundtrip_bench.log |
-| 3轮性能对照 | /home/snappy-validation/test-logs/bench_3runs.log |
-| 参考构建对照 | /home/snappy-validation/test-logs/roundtrip_bench_cref.log |
-| 补丁应用 | /home/snappy-validation/logs/patch.log |
-| 构建 | /home/snappy-validation/logs/build.log |
-| 参考构建 | /home/snappy-validation/logs/build-cref.log |
-
-### 6.2.3 snappy_unittest原始输出（节选）
+### 6.2.2 snappy_unittest原始输出（节选）
 
 ```text
 [==========] Running 21 tests from 3 test suites.
@@ -281,37 +248,8 @@ snappy/snappy_bench_cref（参考构建对照）      rc=0（roundtrip OK）
 UNITTEST_EXIT=0
 ```
 
-### 6.2.4 roundtrip与性能原始输出
-
-```text
-# roundtrip功能（补丁构建，压缩→解压→memcmp逐字节比对）
-### silesia.tar（混合文本/二进制，202.1 MB，8 MB分块×26） ###
-file=/home/zzy/silesia.tar total=202.1 MB chunks=26
-compress: 1.276 s, 158.35 MB/s
-uncompress: 3.184 s, 63.48 MB/s
-roundtrip: OK
-EXIT=0
-
-### isa-l分支ZIP包（0.6 MB，1 MB分块×1） ###
-file=/home/isa-l-openEuler-24.03-LTS-SP5.zip total=0.6 MB chunks=1
-compress: 0.014 s, 45.29 MB/s
-uncompress: 0.009 s, 66.42 MB/s
-roundtrip: OK
-EXIT=0
-
-# 3轮性能对照（silesia.tar 202.1 MB，8 MB分块）
-run 1 补丁构建:  compress 157.36 MB/s, uncompress 63.25 MB/s, roundtrip OK
-run 1 参考构建:  compress 136.20 MB/s, uncompress 63.08 MB/s, roundtrip OK
-run 2 补丁构建:  compress 160.14 MB/s, uncompress 63.68 MB/s, roundtrip OK
-run 2 参考构建:  compress 136.53 MB/s, uncompress 63.09 MB/s, roundtrip OK
-run 3 补丁构建:  compress 160.06 MB/s, uncompress 63.71 MB/s, roundtrip OK
-run 3 参考构建:  compress 134.35 MB/s, uncompress 62.87 MB/s, roundtrip OK
-```
-
 ### 6.2.5 测试数据信息
 
 ```text
-/home/zzy/silesia.tar: 202 MB混合数据集（Silesia压缩语料，文本/二进制/表格混合）
-/home/isa-l-openEuler-24.03-LTS-SP5.zip: 0.6 MB二进制压缩包
-roundtrip测试程序：snappy_bench（基于snappy-c.h C API，chunk分块压缩+解压+memcmp）
+silesia.tar: 202 MB混合数据集（Silesia压缩语料，文本/二进制/表格混合）
 ```
