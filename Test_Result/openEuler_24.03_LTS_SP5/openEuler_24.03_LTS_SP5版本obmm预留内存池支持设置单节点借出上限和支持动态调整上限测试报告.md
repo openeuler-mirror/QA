@@ -148,7 +148,7 @@ BoostKit已验收
 
 | 测试类型 | 测试内容 | 测试结论 |
 | ------- | ------- | -------- |
-|    资料测试     |   [obmm_switch.md](https://gitcode.com/openeuler/obmm/blob/master/doc/obmm_switch.md)    |    pass      |
+|    资料测试     |   [obmm_mempool_sysfs.md](https://atomgit.com/openeuler/obmm/blob/master/doc/obmm_mempool_sysfs.md)    |    pass      |
 
 ## 4.5 其他测试结论
 不涉及
