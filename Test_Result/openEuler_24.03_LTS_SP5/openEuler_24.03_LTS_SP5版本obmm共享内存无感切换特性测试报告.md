@@ -150,7 +150,7 @@ OBMM共享内存无感切换特性，共计执行40个用例，主要覆盖了�
 
 | 指标大项 | 指标小项 | 指标值 | 测试结论 |
 | ------- | ------- | ------ | ------- |
-| switch场景拷贝性能 | NC2NC begin_export侧memcpy吞吐率 | >=8GB/s | 线程数>=8时，拷贝性能达11GB/s以上，Pass |
+| switch场景拷贝性能 | NC2NC begin_export侧memcpy吞吐率 | >=8GB/s | 线程数>=8且chunk_size>=16MB时达标（8线程约9.9GB/s），线程数>=32时饱和约12.7GB/s，Pass |
 
 性能测试详细数据（NC2NC，begin_export侧拷贝，chunk_num=1）：
 
