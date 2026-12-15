@@ -50,11 +50,6 @@ OBMM共享内存无感切换特性支持在不销毁设备的前提下，对OBMM
 |CPU * 2|	鲲鹏	
 |内存 * 4|	65536 MB  |        |     |
 
-测试组网说明：
-
-- 硬件互联：两台鲲鹏950服务器通过UB总线（UniBoard bus）直连。
-- UB总线拓扑：每台机器有2个UB bus controller（controller0、controller1），对应2个socket，通过port1互联。
-
 软件配置：
 
 | 软件名称 | 软件版本 |
@@ -212,7 +207,7 @@ OBMM共享内存无感切换特性，共计执行40个用例，主要覆盖了�
 
 | 测试类型 | 测试内容 | 测试结论 |
 | ------- | ------- | -------- |
-| 资料准确性检查 | [obmm_switch.md](https://gitcode.com/openeuler/obmm/blob/master/doc/obmm_switch.md) | pass |
+| 资料测试 | [obmm_switch.md](https://gitcode.com/openeuler/obmm/blob/master/doc/obmm_switch.md) | pass |
 
 ## 4.5 其他测试结论
 
