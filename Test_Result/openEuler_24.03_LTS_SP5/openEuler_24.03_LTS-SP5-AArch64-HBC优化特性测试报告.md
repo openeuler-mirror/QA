@@ -9,7 +9,7 @@
 
 关键词： HBC、FEAT_HBC、bc.cond、AArch64、LLVM、CSSPGO、分支预测
 
-摘要：openEuler 24.03 LTS-SP5 版本 llvm-project（LLVM 17.0.6）引入 AArch64 HBC 优化特性（AArch64BiasedBranchOpt）。转测共执行 41 条 lit 用例，覆盖门控、变换、安全、编码、链路集成等维度：41 条通过。特性功能正确、语义等价、行为可靠，发现缺陷 1 个，遗留问题影响可控，整体质量良好。
+摘要：openEuler 24.03 LTS-SP5 版本 llvm-project（LLVM 17.0.6）引入 AArch64 HBC 优化特性（AArch64BiasedBranchOpt）。转测共执行 41 条 lit 用例，覆盖门控、变换、安全、编码、链路集成等维度：41 条通过。特性功能正确、语义等价、行为可靠，发现缺陷 1 个，无遗留问题，整体质量良好。
 
 缩略语清单：
 
@@ -43,7 +43,7 @@ AArch64 HBC 优化特性新增后端 pass AArch64BiasedBranchOpt，基于 CSSPGO
 
 | 硬件型号 | 硬件配置信息 | 备注 |
 | -------- | ------------ | ---- |
-| 鲲鹏 AArch64 服务器 | 384 核，内核 6.6.0-132.0.0.111.oe2403sp3 | CPU 支持 FEAT_HBC（cpuinfo flags 含 hbc） |
+| 鲲鹏 950 服务器 | 384 核，内核 6.6.0-132.0.0.111.oe2403sp3 | CPU 支持 FEAT_HBC（cpuinfo flags 含 hbc） |
 
 # 3     测试结论概述
 

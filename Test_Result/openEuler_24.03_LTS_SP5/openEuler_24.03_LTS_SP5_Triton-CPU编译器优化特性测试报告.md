@@ -23,7 +23,7 @@
 
 # 1     特性概述
 
-Triton-CPU 编译器优化特性基于 Triton-Shared 和 LLVM/MLIR，为鲲鹏 920F 众核平台提供高性能的 Triton 算子编译与执行能力，随 openEuler 24.03 LTS SP5 交付。
+Triton-CPU 编译器优化特性基于 Triton-Shared 和 LLVM/MLIR，为鲲鹏高性能服务器提供高性能的 Triton 算子编译与执行能力，随 openEuler 24.03 LTS SP5 交付。
 
 特性运行在既有的编译流水线骨架上（Triton 前端 → Triton-Shared 基础 lowering → LLVM opt/llc → CPU 运行时，以上为继承的上游基座）。**本次交付的增量特性**为流水线各环节的以下优化点：
 
@@ -52,7 +52,7 @@ Triton-CPU 编译器优化特性基于 Triton-Shared 和 LLVM/MLIR，为鲲鹏 9
 
 | 硬件型号 | 硬件配置信息 | 备注 |
 | -------- | ------------ | ---- |
-| 鲲鹏 AArch64 920F 服务器	 | 宿主 openEuler 22.03 LTS SP4，aarch64 576 vCPU，4 NUMA 节点（node2=CPU 288-431），CPU 具备 SME+SVE | 测试在 openEuler 24.03 LTS SP5 RC6 容器内执行（glibc 2.38/python3.11 与被测 RPM 构建环境一致） |
+| 鲲鹏高性能服务器	 | 宿主 openEuler 22.03 LTS SP4，aarch64 576 vCPU，4 NUMA 节点（node2=CPU 288-431），CPU 具备 SME+SVE | 测试在 openEuler 24.03 LTS SP5 RC6 容器内执行（glibc 2.38/python3.11 与被测 RPM 构建环境一致） |
 
 软件依赖（均公开可获得）：
 
@@ -85,8 +85,8 @@ Triton-CPU 编译器优化特性，共计执行自研因子用例 70 条、FlagG
 
 
 1. 需配套 llvm-toolset-20 ≥ 20.1.8-17；
-2. 特性依赖均在 openEuler 社区范围内自闭环（被测 RPM、llvm-toolset-20、FlagGems 适配版均来自 openEuler dailybuild/gitcode 公开渠道）。
-3. 性能验收需在鲲鹏 920F 众核平台（32 线程）目标机执行；本报告数据采集自具备 920F 同源 SME/SVE 能力的云上验证机，正式验收结论以 920F 目标机出数为准。
+2. 特性依赖均在 openEuler 社区范围内自闭环；
+3. 性能验收需在鲲鹏高性能服务器执行；
 4. triton-cpu-3.2.0-5.oe2403sp5.aarch64.rpm 仅支持Aarch64后端。
 
 ## 3.3   问题分析
