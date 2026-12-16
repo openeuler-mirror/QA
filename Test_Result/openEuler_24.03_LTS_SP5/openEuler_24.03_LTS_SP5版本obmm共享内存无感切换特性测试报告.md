@@ -87,6 +87,7 @@ OBMM共享内存无感切换特性，共计执行40个用例，主要覆盖了�
 1. 使用切换接口需要 CAP_SYS_ADMIN 权限；
 2. 同一内存设备的 begin/end 序列必须由单一用户态控制器串行驱动。切换 ABI 出于体积考虑不携带代数(generation)编号，内核无法识别"迟到的旧 end"——若两个控制器交叉发起切换，旧控制器的 end 可能错误地终结新控制器的间隙；
 3. export 目标的 tokenid/uba 不得在 end(success = 1)之前分发给远端使用方；
+4. 继承obmm全量约束（详见https://atomgit.com/openeuler/obmm/blob/master/README.md）
 
 ## 3.3   遗留问题分析
 
@@ -150,7 +151,7 @@ OBMM共享内存无感切换特性，共计执行40个用例，主要覆盖了�
 
 | 指标大项 | 指标小项 | 指标值 | 测试结论 |
 | ------- | ------- | ------ | ------- |
-| switch场景拷贝性能 | NC2NC begin_export侧memcpy吞吐率 | >=8GB/s | 线程数>=8且chunk_size>=16MB时达标（8线程约9.9GB/s），线程数>=32时饱和约12.7GB/s，Pass |
+| switch场景拷贝性能 | NC2NC begin_export侧memcpy吞吐率 （memcpy_nc_mt任一方式）| >=8GB/s | 线程数>=8且chunk_size>=16MB时达标（8线程约9.9GB/s），线程数>=32时饱和约12.7GB/s，Pass |
 
 性能测试详细数据（NC2NC，begin_export侧拷贝，chunk_num=1）：
 
