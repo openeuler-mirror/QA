@@ -73,7 +73,7 @@ OS版本：
 
 ## 3.2   约束说明
 
-继承obmm全量约束
+继承obmm全量约束（详见https://atomgit.com/openeuler/obmm/blob/master/README.md）
 
 ## 3.3   遗留问题分析
 
