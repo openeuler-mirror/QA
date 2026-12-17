@@ -174,6 +174,13 @@ KASandbox CLI 特性测试共计执行 677 项用例与实机验收场景（自�
 | --- | --- | --- |
 | 文档有效性 | 核对 README、架构说明、冷部署手册、开发指南与发行说明中的命令参数、在线部署参数（`--online`/`--online-source` 与失败恢复说明）、DSH 插件部署与操作指引、退出码及能力边界与代码和 `--help` 黄金快照一致；从 `kas-0.1.0.tar.gz` 按手册实机复现冷装与模板构建通过；中英文 locale 键位一致 | 测试通过 |
 
+公开资料链接如下：
+
+| 资料名称 | 内容说明 | 文档链接 |
+| --- | --- | --- |
+| DSH 插件主页与文档总览 | 控制面插件安装、配置与在线/离线冷部署速览 | [https://www.npmjs.com/package/dsh-plugin-kasandbox](https://www.npmjs.com/package/dsh-plugin-kasandbox) |
+| 插件包内嵌 `docs/` 目录 | 在线浏览包内完整文档文件（`README.md` 与 `docs/*.md`） | [https://www.npmjs.com/package/dsh-plugin-kasandbox?activeTab=code](https://www.npmjs.com/package/dsh-plugin-kasandbox?activeTab=code) |
+
 ## 4.5 其他测试结论
 
 | 测试类型 | 测试内容 | 测试结论 |
