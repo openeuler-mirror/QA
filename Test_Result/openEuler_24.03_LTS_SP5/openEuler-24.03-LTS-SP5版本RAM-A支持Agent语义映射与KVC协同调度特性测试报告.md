@@ -8,18 +8,18 @@
 
 | 日期      | 修订版本 | 修改描述                                                     | 作者   |
 | --------- | --------- | ------------------------------------------------------------ | ------ |
-| 2026/12/15 | v1.0      | RAM-A支持Agent语义映射与KVC协同调度特性测试报告 | 储成凯|
+| 2026/12/15 | v1.0      | RAM-A支持Agent语义映射与KVC协同调度特性测试报告文档创建 | 储成凯|
 
-关键词： pagecache回收，内存规整，balloon，memlink，QMP
+关键词： RAM-A-KV
 
-摘要：RA-A-KV 承载推理栈KVCache的协同调度能力，对上适配多Agent框架对下适配多KVCache管理组件。通过引用计数机制保证共享chunk的安全驱逐，并与Agent长短期记忆&执行行为联动，对KVCache进行主动管理（预取、驱逐），从而提高KCVache的命中率和加载时间，降低首Token时延。
+摘要：RAM-A-KV 承载推理栈KVCache的协同调度能力，对上适配多Agent框架，对下适配多KVCache管理组件。通过引用计数机制保证共享chunk的安全驱逐，并与Agent长短期记忆&执行行为联动，对KVCache进行主动管理（预取、驱逐），从而提高KVCache的命中率和加载时间，降低首Token时延。
 
 
 
 # 1     特性概述
 
-Agent框架同意通过事件接口POST/EVENT与RAM-A-KV交互， 时间类型覆盖Agent运行全周期：推理轮次开始（trun_start）、推理轮次结束（trun_end）、快照恢复（snapshot_restore）、会话映射查询（session_map）、会话关闭（session_close）、会话挂起（session_suspend）、会话分叉（session_fork）、分叉结束（session_fork_end）、健康检查（health）、以及元事件（list_event）。RAM-A-KV内部用过EventCacheBackend执行知己的缓存操作
-
+Agent框架统一通过事件接口POST /event与RAM-A-KV交互， 时间类型覆盖Agent运行全周期：推理轮次开始（turn_start）、推理轮次结束（turn_end）、快照恢复（snapshot_restore）、会话映射查询（session_map）、会话关闭（session_close）、会话挂起（session_suspend）、会话分叉（session_fork）、分叉结束（session_fork_end）、健康检查（health）、以及元事件（list_events）。RAM-A-KV内部通过 EventRegistry 进行事件路由，KvCacheManager 维护全局引用计数和 Session 级KvCacheMap，驱动 KvCacheBackend （默认 LMCacheAscendBackend）执行实际的缓存操作。
+ 
 # 2     特性测试信息
 
 本节描述被测对象的版本信息和测试的时间及测试轮次，包括依赖的硬件。
@@ -43,7 +43,7 @@ Agent框架同意通过事件接口POST/EVENT与RAM-A-KV交互， 时间类型�
 
 ## 3.1   测试整体结论
 
-RAM-A-KV,共计执行21用例，覆盖了场景、接口、功能、可靠性、性能、安全和资料测试，发现有小问题2个，已提issue解决，回归通过，无遗留风险，整体质量良好
+RAM-A-KV,共计执行21用例，覆盖了场景、接口、功能、可靠性、性能、安全和资料测试，发现有效问题2个，已提issue解决，回归通过，无遗留风险，整体质量良好
 
 | 测试活动   | 测试子项       | 活动评价 |
 | ---------- | -------------- | -------- |
@@ -57,7 +57,7 @@ RAM-A-KV,共计执行21用例，覆盖了场景、接口、功能、可靠性、
 
 ## 3.2   约束说明
 
-1. 需部署LMCache-Asend服务（HTTP端点'/memory/prefetch'、'/memory/evict'、'/memory/query'）
+1. 需部署LMCache-Ascend服务（HTTP端点'/memory/prefetch'、'/memory/evict'、'/memory/query'），配套昇腾 NPU 与 CANN 驱动
 2. 仅支持arm架构
 
 ## 3.3   遗留问题分析
