@@ -18,7 +18,7 @@
 
 # 1     特性概述
 
-Agent框架统一通过事件接口POST /event与RAM-A-KV交互， 时间类型覆盖Agent运行全周期：推理轮次开始（turn_start）、推理轮次结束（turn_end）、快照恢复（snapshot_restore）、会话映射查询（session_map）、会话关闭（session_close）、会话挂起（session_suspend）、会话分叉（session_fork）、分叉结束（session_fork_end）、健康检查（health）、以及元事件（list_events）。RAM-A-KV内部通过 EventRegistry 进行事件路由，KvCacheManager 维护全局引用计数和 Session 级KvCacheMap，驱动 KvCacheBackend （默认 LMCacheAscendBackend）执行实际的缓存操作。
+Agent框架统一通过事件接口POST /event与RAM-A-KV交互， 事件类型覆盖Agent运行全周期：推理轮次开始（turn_start）、推理轮次结束（turn_end）、快照恢复（snapshot_restore）、会话映射查询（session_map）、会话关闭（session_close）、会话挂起（session_suspend）、会话分叉（session_fork）、分叉结束（session_fork_end）、健康检查（health）、以及元事件（list_events）。RAM-A-KV内部通过 EventRegistry 进行事件路由，KvCacheManager 维护全局引用计数和 Session 级KvCacheMap，驱动 KvCacheBackend （默认 LMCacheAscendBackend）执行实际的缓存操作。
  
 # 2     特性测试信息
 
@@ -27,6 +27,7 @@ Agent框架统一通过事件接口POST /event与RAM-A-KV交互， 时间类型�
 | 版本名称                 | 测试起始时间 | 测试结束时间 |
 | ------------------------ | ------------ | ------------ |
 | openEuler 24.03 LTS SP5 | 2026/12/01    | 2026/12/10    |
+|
 
 描述特性测试的硬件环境信息
 
@@ -34,10 +35,14 @@ Agent框架统一通过事件接口POST /event与RAM-A-KV交互， 时间类型�
 | ------------------ | ------------ | ------------------ |
 | NA      |      NA        | 虚拟机   |
 | 昇腾NPU   |     NA         | 物理机 |
+|
+
 描述特性软件包测试版本
+
 | 软件包测试版本             | 
 | ------------------------ |
 | ram-a-kv-0.0.4-1.oe2403sp5 | 
+|
 
 # 3     测试结论概述
 
