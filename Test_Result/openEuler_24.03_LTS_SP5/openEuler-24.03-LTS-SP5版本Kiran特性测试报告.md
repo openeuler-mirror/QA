@@ -2,7 +2,7 @@
 
 
 版权所有 © 2026  openEuler社区
- 您对“本文档”的复制、使用、修改及分发受知识共享(Creative Commons)署名—相同方式共享4.0国际公共许可协议(以下简称“CC BY-SA 4.0”)的约束。为了方便用户理解，您可以通过访问https://creativecommons.org/licenses/by-sa/4.0/ 了解CC BY-SA 4.0的概要 (但不是替代)。CC BY-SA 4.0的完整协议内容您可以访问如下网址获取：https://creativecommons.org/licenses/by-sa/4.0/legalcode。
+ 您对“本文档”的复制、使用、修改及分发受知识共享(Creative Commons)署名—相同方式共享4.0国际公共许可协议(以下简称“CC BY-SA 4.0”)的约束。为了方便用户理解，您可以通过访问[https://creativecommons.org/licenses/by-sa/4.0/ ](url)了解CC BY-SA 4.0的概要 (但不是替代)。CC BY-SA 4.0的完整协议内容您可以访问如下网址获取：https://creativecommons.org/licenses/by-sa/4.0/legalcode。
 
 
 修订记录
@@ -33,7 +33,13 @@ Kiran2.6特性测试在openEuler\_24.03-LTS-SP5进行了验证，同时测试了
 
 | **版本名称**                | **测试起始时间** | **测试结束时间** |
 | ----------------------- | ---------- | ---------- |
+| openEuler-24.03-LTS-SP5 | 2026.11.25 | 2026.11.26 |
 | openEuler-24.03-LTS-SP5 | 2026.11.25 | 2026.12.18 |
+
+| 硬件型号      | 硬件配置信息                                                                  | 备注  |
+| --------- | ----------------------------------------------------------------------- | --- |
+| DELL 台式机  | CPU:CPU:Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz <br>内存：16G   <br>硬盘：1个，931G， | X86 |
+| D2000 台式机 | CPU:CPU:Phytium FT663 @ 2.10GHz  <br>内存：64G   <br>硬盘：1个，465G                         | ARM |
 
 # 3     测试结论概述
 
@@ -108,8 +114,8 @@ Kiran2.6，共计执行17个用例，主要覆盖功能测试，满足了功能�
 
 | **版本名称**                  | **测试用例数** | **用例执行结果**   | **发现问题单数** |
 | ------------------------- | --------- | ------------ | ---------- |
-| openEuler\_24.03  LTS-SP5 x86 | 17        | 4PASS | 0          |
-| openEuler\_24.03  LTS-SP5 arm | 17      | 4PASS | 0          |
+| openEuler\_24.03  LTS-SP5 x86 | 17        | 17PASS |1          |
+| openEuler\_24.03  LTS-SP5 arm | 17      | 17PASS |1       |
 
 _数据项说明：_
 
