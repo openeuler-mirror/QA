@@ -36,7 +36,7 @@ E2B（Cloud Runtime for AI Agents）作为专为 AI Agent 设计的云运行时�
 
 | 硬件型号 | 硬件配置信息 | 备注 |
 | -------- | ------------ | ---- |
-|  昇腾设备     |    aarch64          |      |
+|  Kunpeng-950     |    aarch64          |      |
 
 # 3     测试结论概述
 
@@ -53,7 +53,7 @@ E2B（Cloud Runtime for AI Agents）作为专为 AI Agent 设计的云运行时�
 
 ## 3.2   约束说明
 
-硬件环境：昇腾设备
+硬件环境：Kunpeng-950
 
 ## 3.3   遗留问题分析
 
