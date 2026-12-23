@@ -9,7 +9,7 @@
 | 日期 | 修订版本 | 修改描述 | 作者 |
 | ---- | ----------- | -------- | ---- |
 | 2026/9/20 | openEuler-24.03-LTS-SP4 | Conch沙箱管理引擎和Stratovirt虚拟化运行时特性测试报告 | 顾梦辰 |
-|
+
 
 
 关键词： Conch沙箱运行时、Stratovirt
@@ -21,8 +21,7 @@
 
 | 缩略语 | 英文全名 | 中文解释 |
 | ------ | -------- | -------- |
-|        |          |          |
-|        |          |          |
+
 
 # 1     特性概述
 
@@ -60,7 +59,6 @@ Boot Index 复用 OCI Image Index 组织启动组件。冷启动 Boot Index 包�
 | 版本名称 | 测试起始时间 | 测试结束时间 |
 | -------- | ------------ | ------------ |
 |     openEuler 24.03 LTS SP4    |      2026.8.20      |      2026.8.31        |
-|
 
 
 描述特性测试的硬件环境信息
@@ -68,7 +66,6 @@ Boot Index 复用 OCI Image Index 组织启动组件。冷启动 Boot Index 包�
 | 硬件型号 | 硬件配置信息 | 备注 |
 | -------- | ------------ | ---- |
 |  普通物理机     |  arm64       |      |
-|
 
 # 3     测试结论概述
 
@@ -85,7 +82,6 @@ Boot Index 复用 OCI Image Index 组织启动组件。冷启动 Boot Index 包�
 | DFX专项测试 | 可靠性/韧性测试 |通过 |
 | DFX专项测试 | 安全测试 | 通过    |
 | 资料测试 |         |     通过    |
-|
 
 ## 3.2   约束说明
 1. EROFS内核模块必须已加载，否则EROFS根文件系统无法挂载
@@ -109,7 +105,6 @@ NA
 | ------ | -------- | ---- | ---- | ---- | ------ |
 | 数目   |    9     |      |     9 |      |        |
 | 百分比 |   100%       |      |  100%    |      |        |
-|
 
 ### 3.3.3 问题详情
 
@@ -124,7 +119,6 @@ NA
 |7 | https://github.com/ConchSandbox/Conch/issues/184 |  【sandbox】沙箱删除后，还能查询到该沙箱的信息  |      已验收  |
 | 8 |  https://github.com/ConchSandbox/Conch/issues/180 |  【conch-init】创建沙箱后，kill -9 conch-init进程不会杀死沙箱一号进程，沙箱状态仍然返回ok，但是kill -15会导致沙箱不可达  |     已验收   |
 | 9 |https://github.com/ConchSandbox/Conch/issues/179 |   【health check】在python sdk环境中创建沙箱后删除再对该删除的沙箱进行health_check，命令长时间无返回  |    已验收    |
-|
 
 # 4 详细测试结论
 
@@ -139,7 +133,6 @@ NA
 | 5|Python SDK接口参数测试| <font color=green>■</font> | |
 |6 |config.yaml配置项测试| <font color=green>■</font> | |
 | 7|环境变量与配置优先级测试| <font color=green>■</font> | |
-|
 
 
 
@@ -161,7 +154,6 @@ NA
 |12 |调试快照诊断功能测试| <font color=green>■</font>| |
 |13|Template Push到Registry测试| <font color=green>■</font>| |
 |14|Python SDK完整生命周期流程测试| <font color=green>■</font>| |
-|
 
 <font color=red>●</font>： 表示特性不稳定，风险高
 <font color=blue>▲</font>： 表示特性基本可用，遗留少量问题
@@ -178,7 +170,6 @@ NA
 | 指标大项 | 指标小项 | 指标值 | 测试结论 |
 | ------- | ------- | ------ | ------- |
 |   Volume挂载上限与网络规则容量测试   |      | 10个挂载卷    |   10|
-|
 
 ### 4.3.2 可靠性/韧性测试结论
 
@@ -189,14 +180,13 @@ NA
 |可靠性测试 |内存耗尽测试|通过  |
 |可靠性测试 |Template Create失败清理测试|通过  |
 |可靠性测试 |Sandbox Create失败清理栈测试| 通过 |
-| 可靠性测试|Volume Prepare失败回滚测试|通过  | 
+|可靠性测试|Volume Prepare失败回滚测试|通过  | 
 |可靠性测试 |网络规则更新回滚测试|通过  |
 |可靠性测试 |Checkpoint失败恢复测试|通过  |
 |可靠性测试 |Volume磁盘满写入失败测试| 通过 |
 |可靠性测试 |并发操作冲突测试|通过  |
 |可靠性测试 |conchd各生命周期阶段崩溃自动恢复测试| 通过 |
 |可靠性测试 |关键进程异常的诱发式故障测试 |通过  |
-|
 
 ### 4.3.3 安全测试结论
 | 测试类型 | 测试内容 | 测试结论 |
@@ -214,7 +204,6 @@ NA
 | ------- | ------- | -------- |
 |   资料测试      |   https://atomgit.com/openeuler/Conch/blob/dev/docs/user/python-sdk.md      |   通过       |
 |   资料测试      |   https://atomgit.com/openeuler/Conch/blob/dev/docs/user/template.md   |   通过       |
-|
 
 ## 4.5 其他测试结论
 
@@ -227,7 +216,6 @@ NA
 | 版本名称 | 测试用例数 | 用例执行结果 | 发现问题单数 |
 | -------- | ---------- | ------------ | ------------ |
 |    openEuler 24.03 LTS SP4 |    47      |         通过  |       9    |
-|
 
 *数据项说明：*
 
