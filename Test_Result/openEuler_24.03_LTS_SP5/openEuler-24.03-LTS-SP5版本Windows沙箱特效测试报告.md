@@ -20,8 +20,7 @@
 
 | 缩略语 | 英文全名 | 中文解释 |
 | ------ | -------- | -------- |
-|        |          |          |
-|        |          |          |
+
 
 # 1     特性概述
 
@@ -34,14 +33,14 @@ Windows 沙箱基于 Raw 格式磁盘镜像和 StratoVirt 虚拟化平台实现 
 | 版本名称 | 测试起始时间 | 测试结束时间 |
 | -------- | ------------ | ------------ |
 |  openEuler-24.03-LTS-SP5        |        11.23.2026      |       12.8.2026         |
-|          |              |              |
+
 
 描述特性测试的硬件环境信息
 
 | 硬件型号 | 硬件配置信息 | 备注 |
 | -------- | ------------ | ---- |
 |   Kunpeng高性能服务器      |      内存487G     |      |
-|          |              |      |
+
 
 # 3     测试结论概述
 
@@ -58,7 +57,6 @@ Windows异构沙箱特性，共计执行了38个用例，主要验证了windows�
 | DFX专项测试 | 安全测试 |   通过   |
 | 资料测试 |         |     通过    |
 | 其他测试 |   特性耦合测试    |    通过     |
-|
 
 
 
@@ -80,8 +78,7 @@ Windows异构沙箱特性，共计执行了38个用例，主要验证了windows�
 |        | 问题总数 | 严重 | 主要 | 次要 | 不重要 |
 | ------ | -------- | ---- | ---- | ---- | ------ |
 | 数目   |      6    |  2    |  4    |      |        |
-| 百分比 |          |   33.3%   |    66.7%  |      |        |
-|           
+| 百分比 |          |   33.3%   |    66.7%  |      |        |     
 
 ### 3.3.2 问题列表
 | 问题序号 | Issue链接| 问题描述 | 问题优先级 | 当前状态 |
@@ -92,7 +89,6 @@ Windows异构沙箱特性，共计执行了38个用例，主要验证了windows�
 |   4       |     https://gitcode.com/openeuler/KASandbox/issues/22     |   【windows沙箱】Sandbox.create从快照创建沙箱，uffd按需加载启动时间超过1s，不满足性能要求       |        严重            |    已验收      |
 |   5       |      https://gitcode.com/openeuler/KASandbox/issues/23    |    【windows沙箱】orchestrator 启动期对 READY_CHECK_TIMEOUT和ENVD_TIMEOUT 缺少值校验，有部分异常值未按预期拦截      |         主要           |      已验收        |
 |   6       |      https://gitcode.com/openeuler/KASandbox/issues/27    |     【windows沙箱】48路并发创建沙箱后，对沙箱执行envd命令大概率超时导致失败     |      严重              |    已验收      |
-|       |          |          |                    |          |
 
 ### 3.3.3 遗留问题影响以及规避措施
 
@@ -118,7 +114,6 @@ NA
 |3 | 验证SDK files操作接口路径合法性与异常输入处理| <font color=green>■</font>| |
 |4 |验证SDK辅助接口Sandbox.list/connect/set_timeout/delete_snapshot参数校验| <font color=green>■</font>| |
 |5 | 验证READY_CHECK_TIMEOUT和ENVD_TIMEOUT配置项边界值及异常配置文件处理 | <font color=green>■</font>| |
-|
 
 <font color=red>●</font>： 表示特性不稳定，风险高
 <font color=blue>▲</font>： 表示特性基本可用，遗留少量问题
@@ -140,7 +135,6 @@ NA
 | 10|验证全生命周期状态流转create→running→paused→snapshot→resumed→killed|<font color=green>■</font> | |
 | 11|验证异构Linux沙箱生命周期管理功能： create→running→paused→snapshot→resumed→killed | <font color=green>■</font>| |
 | 12|验证异构安卓沙箱生命周期管理测试： create→running→paused→snapshot→resumed→killed | <font color=green>■</font>| |
-|
 
 <font color=red>●</font>： 表示特性不稳定，风险高
 <font color=blue>▲</font>： 表示特性基本可用，遗留少量问题
@@ -158,7 +152,6 @@ NA
 | ------- | ------- | ------ | ------- |
 |   单实例沙箱拉起时间（从快照恢复）<1s      |     1s    |   0.45s     |     通过    |
 | 单实例沙箱拉起时间（从模板创建）<1s | 1s  |  0.58s | 通过|
-|
 
 ### 4.3.2 可靠性/韧性测试结论
 
@@ -171,7 +164,6 @@ NA
 | 可靠性|验证并发创建/pause/resume/snapshot/kill/命令执行状态一致无竞争 | 通过| 
 | 可靠性|验证全链路反复create/kill/pause/resume/snapshot/delete无竞争和资源残留 |通过 |
 | 可靠性|验证状态机异常未就绪时下发命令/已销毁时恢复/已暂停时再暂停时系统无异常 | 通过|
-|
 
 ### 4.3.3 安全测试结论
 
@@ -187,7 +179,6 @@ NA
 | 测试类型 | 测试内容 | 测试结论 |
 | ------- | ------- | -------- |
 |   资料测试      |   https://gitcode.com/openeuler/KASandbox/blob/android/docs/zh/e2b_windows_user_guide.md      |   通过       |
-|
 
 ## 4.5 其他测试结论
 
@@ -203,7 +194,6 @@ NA
 | 版本名称 | 测试用例数 | 用例执行结果 | 发现问题单数 |
 | -------- | ---------- | ------------ | ------------ |
 |    openEuler-24.03-LTS-SP5      |      38      |      通过        |         6     |
-|          |            |              |              |
 
 
 
