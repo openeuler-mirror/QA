@@ -125,6 +125,15 @@ openEuler 24.03 LTS SP5 embedded版本详细测试内容包括：
 | 3    | epkg                       | qemu-aarch64环境epkg包管理查询功能验证                                | <font color=green>█</font> | B001发现list查询结果有误（[issue 3](https://gitcode.com/Elono/openEuler-Embedded-test/issues/3)），B002原用例回归通过       |
 | 4    | XEN                        | qemu-aarch64包含xen特性镜像构建                                       | <font color=green>█</font> | B001构建失败（[issue 4](https://gitcode.com/Elono/openEuler-Embedded-test/issues/4)），经澄清为非问题关闭                   |
 | 5    | 外设分区（树莓派）         | raspberrypi4-64带peripheral_partition特性镜像构建                     | <font color=green>█</font> | B001构建失败（[issue 6](https://gitcode.com/Elono/openEuler-Embedded-test/issues/6)），B003原用例回归通过                   |
+| 6    | 单Jailhouse                | 编译带Jailhouse特性镜像并启动，Jailhouse Cell加载验证                  | <font color=green>█</font> | 未发现问题                                                  |
+| 7    | 分布式软总线               | 软总线特性镜像构建及设备发现、组网、连接与传输功能验证                 | <font color=green>█</font> | 未发现问题                                                  |
+| 8    | 图形化（HMI）              | 树莓派带HMI特性镜像构建与图形界面功能验证                              | <font color=green>█</font> | 未发现问题                                                  |
+| 9    | Mica与Jailhouse            | 树莓派Jailhouse环境下Mica跨OS服务（GDB Stub调试）验证                  | <font color=green>█</font> | 未发现问题                                                  |
+| 10   | iSula                      | qemu-aarch64环境iSula容器镜像构建与执行验证                           | <font color=green>█</font> | 未发现问题                                                  |
+| 11   | 树莓派蓝牙配置（树莓派）   | 树莓派蓝牙设备启动与配置功能验证                                       | <font color=green>█</font> | 未发现问题                                                  |
+| 12   | OEbridge                   | OEbridge镜像构建与执行验证                                             | <font color=green>█</font> | 未发现问题                                                  |
+| 13   | ZVM                        | qemu-aarch64带ZVM特性镜像构建与执行验证                               | <font color=green>█</font> | 未发现问题                                                  |
+| 14   | Rust支持                   | Rust工具链支持及Rust项目构建验证                                       | <font color=green>█</font> | 未发现问题                                                  |
 
 <font color=red>●</font>： 表示特性不稳定，风险高
 
