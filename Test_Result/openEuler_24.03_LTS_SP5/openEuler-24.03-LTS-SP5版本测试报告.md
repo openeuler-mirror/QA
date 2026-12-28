@@ -8,7 +8,8 @@
 | 日期      | 修订版本 | 修改章节                | 修改描述  |
 | --------- | -------- | ----------------------- | --------- |
 | 2026/12/21 | 1.0.0    | 初稿                    | linqian0322  |
-| 2026/12/24 | 1.0.0    | 新增Loongarch64测试结果                    | liqianwen  |
+| 2026/12/24 | 1.0.1    | 新增Loongarch64测试结果                    | liqianwen  |
+| 2026/12/25 | 1.0.2    | 刷新新需求结论                   | linqian0322  |
 
 
 摘要：
@@ -180,11 +181,8 @@ openEuler 24.03 LTS SP5版本按照社区release-manager团队的计划，共规
 # 3 版本概要测试结论
 
    openEuler 24.03 LTS SP5版本整体测试按照release-manager团队的计划，1轮开发者自验证 + 6轮继承特性和新增特性合入测试 + 2轮全量测试 + 1轮回归测试（版本发布验收测试）；开发自验证轮次主要依赖各sig开发者自验证，聚焦于代码静态检查、安装卸载自编译、软件接口变更等测试项， RC1-RC3主要覆盖冒烟测试、安装部署、单包等OS测试项; RC4-RC6主要基于新需求测试，同步开展OS通用场景及专项测试，RC7/RC8全量测试版本交付的所有特性和各类专项测试；RC9重点对问题单较多模块的覆盖和扩展测试以及验证问题的修复；最后一轮还包括版本发布验收测试，是在版本正式发布至官网后开展的轻量化验证活动，旨在保证发布件和测试验证过程交付件的一致性。
-
-
-   openEuler 24.03 LTS SP5版本共发现问题460个，有效问题455个，无效问题5个，遗留问题0个，风险可控，版本整体质量良好。
-
-
+   
+   openEuler 24.03 LTS SP5版本所有测试活动已完成，版本共发现有效问题455个，已全部解决，回归验收通过，遗留问题0个，版本整体质量良好。
 
 
 # 4 版本详细测试结论
@@ -263,9 +261,9 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 |51| 智能诊断+智能调优 |sig-intelligence|	验证干扰检测、干扰源分析、负载感知、参数推荐等接口能力 以及配置错误检测功能|<font color=green>█</font> | | NA |
 |52| CCA机密虚机基本能力	|sig-security-facility	|验证基于CCA架构的机密虚机生命周期管理-定义、销毁虚拟机域，创建、启动、销毁虚拟机功能以及获取证明报告的功能测试|<font color=green>█</font> | |NA |
 |53| 慢IO检测	|sig-AccLib	|验证ai阈值、平均阈值、IO采集、告警插件配置文件的功能|<font color=green>█</font> | | NA |
-|54| CCA机密虚机基于DA的设备直通	|sig-security-facility	|主要验证CCA机密虚机支持nvme磁盘/网卡设备/KAE等设备直通能力以及直通机密虚机后各设备的基础功能|问题回归中| | NA |
+|54| CCA机密虚机基于DA的设备直通	|sig-security-facility	|主要验证CCA机密虚机支持nvme磁盘/网卡设备/KAE等设备直通能力以及直通机密虚机后各设备的基础功能| <font color=green>█</font> | | NA |
 |55| OS层性能分析调优skills	|sig-intelligence|	主要验证AgentOS场景下，自动化数据收集分析模式下的skill对于数据级别判断，流程执行的遵从情况|<font color=green>█</font> | | NA |
-|56| KubeOS |sig-CloudNative|	验证kubeOS提供的镜像制作工具和制作出来镜像在K8S集群场景下的双区升级的能力；可靠性需关注在分区信息异常及升级过程中故障异常场景下的恢复能力；另外关注连续反复的双区交替升级|问题回归中|  | NA |
+|56| KubeOS |sig-CloudNative|	验证kubeOS提供的镜像制作工具和制作出来镜像在K8S集群场景下的双区升级的能力；可靠性需关注在分区信息异常及升级过程中故障异常场景下的恢复能力；另外关注连续反复的双区交替升级|<font color=green>█</font>|  | NA |
 |57| 异构通用内存管理框架gmem |sig-Kernel|	继承已有测试能力，重点验证异构通用内存管理框架能力，如基础融合内存能力，通过内存协同，互相借用扩大内存空间提升异构资源利用率等|<font color=green>█</font> | | NA |
 |58| RH2D |sig-Long|	验证RH2D多级缓存直通加速特性，包含命令行参数测试、接口测试、基础功能测试等 |<font color=green>█</font> | | NA |
 |59| 共享内存支持gdb |sig-Kernel |	继承已有测试能力，验证共享内存段支持gdb操作|<font color=green>█</font> | | NA |
@@ -278,8 +276,8 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 |66| virtcca: 支持virtCCA机密虚机热迁移    |	sig-kernel,virt  |继承已有测试能力，主要覆盖功能测试、可靠性测试、性能测试，功能重点覆盖不同虚机规格、数量热迁移执行，业务不中断，可靠性重点覆盖迁移前可用资源检查、迁移失败源虚机恢复、并发/反复迁移稳定性、内存完整性检查等|<font color=green>█</font> | | NA |
 |67| 集成openGauss 6.0.0 LTS企业版   |sig-DB   |	重点验证openGauss 6.0.0数据库系统工具、SQL功能、数据库升级、兼容B库模块等功能测试  |<font color=green>█</font> | | NA |
 |68| 海光CSV3支持（支持主机创建CSV3虚拟机，支持虚拟机中运行内核）     |sig-kernel |	重点验证CSV3虚拟机的不同启动方式，覆盖功能、稳定性、兼容性测试 |<font color=green>█</font> | | NA |
-|69| OVMF_CODE.fd支持CSV1/2/3开箱即用 |  sig-edk2     |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证普通/CSV1/CSV2/CSV3虚拟机启动是否正常、在各种配置下混合启动是否正常以及虚拟机循环启动的压力测试是否正常| 问题修复pr待合入 | | NA |
-|70| OVMF.fd支持CSV1/2/3开箱即用 |  sig-edk2 |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证Kernel Direct Boot方式或机密计算全磁盘加密方案启动CSV1、CSV2、CSV3虚拟机的功能测试及多种类型海光机密虚拟机同时启动的功能稳定性 |问题修复pr待合入| | NA |
+|69| OVMF_CODE.fd支持CSV1/2/3开箱即用 |  sig-edk2     |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证普通/CSV1/CSV2/CSV3虚拟机启动是否正常、在各种配置下混合启动是否正常以及虚拟机循环启动的压力测试是否正常，部分功能问题修改未在版本冻结前合入|  <font color=red>●</font>| NA |
+|70| OVMF.fd支持CSV1/2/3开箱即用 |  sig-edk2 |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证Kernel Direct Boot方式或机密计算全磁盘加密方案启动CSV1、CSV2、CSV3虚拟机的功能测试及多种类型海光机密虚拟机同时启动的功能稳定性，部分功能问题修改未在版本冻结前合入 |<font color=red>●</font>| | NA |
 |71| 新的psp/ccp device id支持 |  sig-kernel/sig-qemu | 继承已有测试能力，主要覆盖海光可信功能验证|<font color=green>█</font>| | NA |
 |72| 可信功能内核驱动剥离sev依赖  |sig-kernel  |    继承已有测试能力，主要覆盖海光可信功能验证|<font color=green>█</font>| | NA |
 |73| vTKM 性能优化  |sig-kernel  |   继承已有测试能力，主要覆盖普通虚拟机和CSV虚拟机下的TKM功能验证，性能测试验证,内密钥的SM2签名、SM2解密、SM4加密、SM4解密等功能|<font color=green>█</font>| | NA |
@@ -346,13 +344,13 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 | [2612](https://atomgit.com/openeuler/release-management/issues/2612) | ffmpeg库：RISC-V架构优化   |  验证FFmpeg源码在RISC-V服务器上的适配构建、汇编单元验证和命令行功能;主要覆盖功能、兼容性和性能测试等，发现问题已逐一确认，无阻塞问题，特性验证通过    ||<font color=green>█</font>| NA |                          
 | [2613](https://atomgit.com/openeuler/release-management/issues/2613) | openssl库：RISC-V架构的系列优化|  验证OpenSSL源码在RISC-V环境上的适配构建、正确性测试和RSA2048、SM2、AES-128-CBC、SM4-CBC、SM4-XTS、SHA256性能；主要覆盖功能测试、兼容性测试和性能测试；发现问题已逐一确认，无阻塞问题，特性验证通过    |  |<font color=green>█</font>| NA |                          
 | [2614](https://atomgit.com/openeuler/release-management/issues/2614) | isa-l库：CRC算法和adler算法在RISC-V架构的优化 |  验证ISA-L 2.30.0-8适配补丁在RISC-V环境上的原生构建及应用成功；主要覆盖功能、兼容性和性能测试等，发现问题已逐一确认，无阻塞问题，特性验证通过 |  |<font color=green>█</font>|NA | 
-| [2634](https://gitcode.com/openeuler/release-management/issues/2634) | 内生国密核心组件 |  需求未评审   |       |     |NA | 
+| [2634](https://gitcode.com/openeuler/release-management/issues/2634) | 内生国密核心组件 |  需求未评审，需求交付情况未知   |       |     |NA | 
 | [2635](https://atomgit.com/openeuler/release-management/issues/2635) | 非临时存储（Non-temporal Store，NT Store）优化拓展 |  共计执行17测试，验证候选包功能测试、多线程场景优化的果，覆盖功能测试、兼容性测试、性能测试和可靠性测试等，未发现问题，功能正确性及已测场景下的优化效果评估达成目标  |         <font color=green>█</font>   | | NA |
 | [2636](https://atomgit.com/openeuler/release-management/issues/2636) | 回移 Cache Aware Scheduling（CAS）特性 |  共计执行 31 项独立定向测试，覆盖 C/C++/Fortran 三语言基础冒烟测试、全部七组优化及 Patch462 对应的编译参数、向量化决策、汇编形态、ELF 符号可见性、跨语言动态库链接与运行结果校验。本轮测试范围内功能符合预期，未发现新增功能缺陷。   |     <font color=green>█</font>    | | NA |
 | [2637](https://atomgit.com/openeuler/release-management/issues/2637) | GCC: 海光C86-4G-M4/6/7/8架构支持 |  共执行 3 个补丁自带用例对应检查及 19 项功能验证，主要覆盖 `-march`/`-mtune` 选项、`-march=native`/`-mtune=native` 识别、`__builtin_cpu_is` 识别、target attribute 及多版本函数分派测试，全部通过，未发现问题，无遗留风险，整体质量良好   |         <font color=green>█</font>    | | NA|
 | [2639](https://atomgit.com/openeuler/release-management/issues/2639) | GCC：向量化以及IRA等优化backport与正确性修复同步  |  需求未交付   |       |     | NA| |                                             
-| [2638](https://atomgit.com/openeuler/release-management/issues/2638) | 支持hygon CSV3 热迁移 |  下午评审   |       |     | NA|                                            |
-| [2640](https://atomgit.com/openeuler/release-management/issues/2640) | 支持用户态VMM直接管理CSV3虚拟机的加密内存和非加密内存  |   下午评审  |       |     | NA| |                                             
+| [2638](https://atomgit.com/openeuler/release-management/issues/2638) | 支持hygon CSV3 热迁移 | 共计执行 10 个用例，主要覆盖了测试环境与依赖校验、迁移证书链导出、norm 基线热迁移、CSV1/CSV2/CSV3 热迁移、迁移过程连续性（串口健康检查与全 vCPU 负载探针）、迁移后 SSH/网络恢复、多模式对照判定及异常与参数自洽校验，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好   |    <font color=green>█</font>     |     | NA|                                            |
+| [2640](https://atomgit.com/openeuler/release-management/issues/2640) | 支持用户态VMM直接管理CSV3虚拟机的加密内存和非加密内存  |   共执行 9 个用例（T0–T7b），覆盖基线对照、后端识别、virtio-blk/scsi/net 单设备热插拔（加密内存↔非加密内存切换）、并发热插拔、复跑并发热插拔、释放彻底性、smaps 交叉校验与全局 NPT 更新失败检查，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好  |   <font color=green>█</font>    |     | NA| |                                             
 | [2641](https://atomgit.com/openeuler/release-management/issues/2641) | vTKM支持CSV3虚拟机 |   共计执行 10 个用例，主要覆盖了 vTKM 实例创建与销毁、CSV3 虚拟机绑定 vid 启动、Guest 内 TKM 环境验证与密钥管理/密码运算、多虚拟机密钥空间隔离及异常场景测试，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好  |     <font color=green>█</font>   | | NA|                                            |
 | [2642](https://atomgit.com/openeuler/release-management/issues/2642) | zlib：海光C86-4G/H平台zlib性能优化  |   需求未交付  |       |     | NA | |
 | [2643](https://atomgit.com/openeuler/release-management/issues/2643) | gzip：海光C86-4G/H平台gzip性能优化 |   需求未交付  |       |     | NA | |                                        
@@ -365,7 +363,7 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 | [2663](https://atomgit.com/openeuler/release-management/issues/2663) | 【openEuler 24.03 LTS SP5】可观测系统框架：构建基于进程/文件/网络等系统接口的Agent旁路可观测系统，导出标准OpenTelemetry接口到管理面对接普罗等运维系统使用，并支持内核态治理管控、动态更新 |  AcTrail 沙箱可观测特性本轮共计执行 43 个测试用例（功能 20、接口 15、可靠性 4、安全 3、性能 1），覆盖功能测试（含接口测试）、性能测试、可靠性和安全测试，全部通过，通过率 100%。共发现确认问题 9 个，均已整改并经回归验证确认修复，遗留问题为 0。整体质量良好   |   <font color=green>█</font>      |     | NA | |        
 | [2664](https://atomgit.com/openeuler/release-management/issues/2664) | 【openEuler 24.03 LTS SP5】AgentMoss全链路行为监控  |   共执行 6,088 个测试用例，全部通过，失败 0 个；提交AgentMoss 相关 issue 共 5 个，均已修复关闭，无遗留问题；功能、接口、兼容性、性能、可靠性、安全与资料测试均通过，整体质量良好。  |   <font color=green>█</font>     |     | NA | 
 | [2665](https://atomgit.com/openeuler/release-management/issues/2665) | 【openEuler 24.03 LTS SP5】AgentCensor 安全护栏和隐私保护 | 共执行 222 个测试用例，覆盖行为采集、操作治理、隐私保护、文件试验、DSH 集成及相关 DFX 场景。功能、接口、兼容性、性能、可靠性、安全和资料测试均通过，共发现确认问题 1 个，均已整改并经回归验证确认修复，遗留问题为 0。整体质量良好    |    <font color=green>█</font>   | | NA |
-| [2666](https://atomgit.com/openeuler/release-management/issues/2666) | 【openEuler 24.03 LTS SP5】支持Agent亲和的文件系统可回滚能力    |     |       |  | NA | |
+| [2666](https://atomgit.com/openeuler/release-management/issues/2666) | 【openEuler 24.03 LTS SP5】支持Agent亲和的文件系统可回滚能力    |  共计执行272个用例，主要覆盖了功能测试、可靠性测试、syzkaller测试。其中功能测试用例通过；经过3*24的可靠性测试，用例全部测试通过，整体质量良好   |   <font color=green>█</font>     |  | NA | |
 | [2671](https://atomgit.com/openeuler/release-management/issues/2671) | 【openEuler 24.03 LTS SP5】远程证明服务&RBS服务支持k8s容器化集群部署 | 共执行用例398个,验证远程证明服务与RBS服务在k8s容器化集群部署形态下的功能、安全合规性与资料可用性,主要覆盖了功能、资料测试，所有测试活动均完成且充分开展。版本内共发现问题单1个，1个问题均已闭环|<font color=green>█</font> | |NA| 
 | [2682](https://atomgit.com/openeuler/release-management/issues/2682) | 【openEuler 24.03 LTS SP5】【虚拟化】24.03LTS的host使用22.03LTS的Guest，支持热调整规格 |  共计执行约3个测试项，验证vCPU热插兼容方案，主要覆盖了功能测试、可靠性测试、兼容性测试，未发现问题，整体质量良好 |  <font color=green>█</font> | | NA |
 | [2683](https://atomgit.com/openeuler/release-management/issues/2683) | 【openEuler 24.03 LTS SP5】虚拟化支持memlink回收Guest内的pagecache和Guest内空闲内存规整能力 |   共计执行约4个测试项，主要覆盖了虚拟化组件功能测试、memlink功能测试、兼容性测试和可靠性场景测试，整体质量良好  |    <font color=green>█</font>     |     | NA | |
@@ -377,7 +375,7 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 | [2688](https://atomgit.com/openeuler/release-management/issues/2688) | 【openEuler 24.03 LTS SP5】虚拟机与物理机场景支持UVB over UB message 通信方式   |   UVB over UB Message（CIS CALL 回调与下发）特性在 openEuler 24.03 LTS-SP5（6.6.0-184.0.0.166）环境实测，共计执行 17 个测试用例，覆盖 CIS CALL 下发（单帧/多帧/溢出/对端错误/发送失败）、CIS 表扩展（增/覆盖/删/非存在删/配额上限）、RX 回调分发（Notify 增删、Call 有/无输出缓冲）、信息查询接口（命中/未命中）与 probe/remove 注册注销，17/17 通过，通过率 100%，测试后模块栈完整恢复、与测前一致；本轮测试未发现问题，无遗留风险，整体质量良好  |     <font color=green>█</font>   |  | NA |
 | [2689](https://atomgit.com/openeuler/release-management/issues/2689) | 【openEuler 24.03 LTS SP5】OBMM预留内存池支持设置调整单节点借出上限  |   共执行用例15个，验证新增sysfs max_total接口正常、异常传参及功能验证；主要覆盖接口测试，功能测试，长稳及可靠性测试，未发现问题,整体质量良好  |    <font color=green>█</font>   |     | NA | |
 | [2690](https://atomgit.com/openeuler/release-management/issues/2690) | 【openEuler 24.03 LTS SP5】qemu支持UVB通道信息上报需求描述  |  共计执行 17 个测试用例，覆盖 CIS CALL 下发（单帧/多帧/溢出/对端错误/发送失败）、CIS 表扩展（增/覆盖/删/非存在删/配额上限）、RX 回调分发（Notify 增删、Call 有/无输出缓冲）、信息查询接口（命中/未命中）与 probe/remove 注册注销，17/17 通过，通过率 100%，测试后模块栈完整恢复、与测前一致；本轮测试未发现问题，无遗留风险，整体质量良好   |   <font color=green>█</font>      |     |  NA| |                                      |
-| [2691](https://atomgit.com/openeuler/release-management/issues/2691) | 【openEuler 24.03 LTS SP5】支持弹性内存技术 |     |       |     | NA| |
+| [2691](https://atomgit.com/openeuler/release-management/issues/2691) | 【openEuler 24.03 LTS SP5】支持弹性内存技术 |   主要覆盖接口测试、功能测试（包含继承功能）、长稳压力测试（3*24h长稳）；发现问题已解决回归通过，无遗留风险  |   <font color=green>█</font>     |     | NA| |
 | [2692](https://atomgit.com/openeuler/release-management/issues/2692) | 【openEuler 24.03 LTS SP5】【AI】【推理加速】通智算资源动态隔离，降低智算服务性能影响  |  智算资源动态隔离特性共执行 3 轮测试、测试用例 3 个，主要覆盖功能测试（亲和脚本执行与绑核生效、参数组合、异常/约束场景）、性能测试（30% CPU 干扰下 TPOT 对比）与可靠性测试（3 轮重复执行结果一致性）。测试过程中未发现问题，各并发档位 TPOT 劣化均小于 5%，符合需求，无遗留风险，整体质量良好   |    <font color=green>█</font>    | | NA |
 | [2693](https://atomgit.com/openeuler/release-management/issues/2693) | 【openEuler 24.03 LTS SP5】多类运行时兼容：新增shim组件，对接K8S，兼容Runc/Kata运行时  |  共计执行28个用例，验证可以同时创建普通pod（runc和kata运行时）和E2B pod并可进行生命周期管理；主要覆盖了功能测试、可靠性测试和资料测试，未发现问题，整体质量良好 |    <font color=green>█</font>   | | NA|                                      |
 | [2694](https://atomgit.com/openeuler/release-management/issues/2694) | 【openEuler 24.03 LTS SP5】Conch沙箱管理引擎和StratoVirt虚拟化运行时，支持安全沙箱能力 |  本轮测试共执行 47 个用例，验证Conch镜像管理、数据卷挂载、网络管控、沙箱生命周期管理和安全隔离在功能完整性、系统稳定性及安全性等，主要覆盖了接口测试、功能点测试、安全测试、可靠性测试、性能测试，发现问题已解决，回归通过，无遗留风险   |  <font color=green>█</font>      |     | NA | |    
@@ -412,14 +410,14 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 | [2721](https://atomgit.com/openeuler/release-management/issues/2721) | 【openEuler 24.03 LTS SP5】基于 OverlayFS 增量快照的沙箱 Checkpoint/Restore 的性能优化 |  共计执行45个用例，基于 overlayFS 的增量快照能力，验证运行中的沙箱可在毫秒级完成 checkpoint（保存现场）与 restore（回滚现场）；主要覆盖了功能测试、性能测试、可靠性测试、安全测试和资料测试，发现2个问题，已全部修复并验收通过，整体质量良好   |    <font color=green>█</font>    | | NA|
 | [2722](https://atomgit.com/openeuler/release-management/issues/2722) | 【openEuler 24.03 LTS SP5】Sandbox-runtime 统一适配层对接多沙箱生态需求 |  共计执行353个用例，测试验证了统一适配层连接 AgentENV 与 CubeSandbox 的可行性：两路后端的 CRI 生命周期、K8s 单节点 Pod 主路径、基础幂等、同步执行或 SDK 执行面以及暂停/检查点管理能力，及性能劣化百分比P95控制在5%左右。特性共识别70个问题，已全部完成闭环验收，综合评估，新增特性及性能质量良好，测试通过。   |  <font color=green>█</font>    | |NA |
 | [2723](https://atomgit.com/openeuler/release-management/issues/2723) | 【openEuler 24.03 LTS SP5】支持Windows沙箱 |  共计执行了38个用例，主要验证了windows模板热启动全链路的端到端业务流程、快照保存恢复后状态一致性的端到端贯通等功能点，覆盖了接口测试、功能点测试、特性耦合测试、可靠可用性测试、性能测试、安全测试和资料测试，发现的所有问题都已解决，回归通过，无遗留风险，整体质量良好   |   <font color=green>█</font>   | | NA |
-| [2724](https://atomgit.com/openeuler/release-management/issues/2724) | 【openEuler 24.03 LTS SP5】【混部】在离线混部相关特性支持CGroupV2    |     |       |     | NA | |
+| [2724](https://atomgit.com/openeuler/release-management/issues/2724) | 【openEuler 24.03 LTS SP5】【混部】在离线混部相关特性支持CGroupV2    |  共执行49个用例，主要覆盖了功能测试和可靠性测试，经过7*24h的可靠性测试，发现问题已解决回归通过，无遗留风险，整体质量良好   |   <font color=green>█</font>     |     | NA | |
 | [2725](https://atomgit.com/openeuler/release-management/issues/2725) | 【openEuler 24.03 LTS SP5】鲲鹏支持嵌套虚拟化PVM |  鲲鹏支持嵌套虚拟化 PVM 特性，在920高性能服务器双平台完成 10 个系统测试用例，共 20 次执行：20 PASS、0 FAIL、0 Blocked，执行率 100%，执行通过率 100%。功能与可靠性核心场景全部通过；长稳按累计口径两平台均达标。基本功能：LKP 1527 项、GCC 编译、Cube bench/snapshot、QEMU/Firecracker L2 均通过。整体质量良好   |   <font color=green>█</font>   | | NA|                                   |
-| [2726](https://atomgit.com/openeuler/release-management/issues/2726) | 【openEuler 24.03 LTS SP5】【NPU存储直通】 实现NPU显存和NVMe SSD之间的数据搬移，消除Host DDR的中转 |     |       |     |NA | |
+| [2726](https://atomgit.com/openeuler/release-management/issues/2726) | 【openEuler 24.03 LTS SP5】【NPU存储直通】 实现NPU显存和NVMe SSD之间的数据搬移，消除Host DDR的中转 |  共执行72个用例（C/Python/Shell三形态），主要覆盖功能、边界、负向、并发、生命周期、故障注入与长稳压力测试；经过7*24小时长稳与多轮夜航，发现问题已全部闭环，无遗留风险整体质量良好   |   <font color=green>█</font>    |     |NA | |
 | [2727](https://atomgit.com/openeuler/release-management/issues/2727) | 【openEuler 24.03 LTS SP5】用户态调度sched_ext支持Java微服务优化策略  |用户态调度SCX特性，共计执行14个用例, 主要验证载体识别、CPU软绑核、进程接管、生命周期、cpuset约束、边界与拓扑等调度机制功能，覆盖功能测试，可靠性测试、性能测试、安全性测试与白盒源码检视。 发现问题2个，均回归通过，无遗留风险，核心调度机制与性能收益符合优化目标，整体质量评估为良好|    <font color=green>█</font> || NA |
 | [2728](https://atomgit.com/openeuler/release-management/issues/2728) | 【openEuler 24.03 LTS SP5】网络中断线程化调度 |   共计执行29个用例，主要覆盖了功能测试和可靠性测试，接口为功能开关接口，只涉及简单参数开关参数，已在接口功能测试覆盖，不涉及模糊测试。通过7*24的长稳测试，发现问题1已解决，回归通过，无遗留风险，整体质量良好。基础功能无质量风险  |   <font color=green>█</font>     |     | NA | |                                           |
 | [2729](https://atomgit.com/openeuler/release-management/issues/2729) | 【openEuler 24.03 LTS SP5】数据库共享内存数据无感回迁   |   OBMM共享内存无感切换特性，共计执行40个用例，主要覆盖了接口测试、功能测试、性能测试、可靠性测试、安全测试及资料测试，未发现问题，整体质量良好  |    <font color=green>█</font>   | | NA|
 | [2730](https://atomgit.com/openeuler/release-management/issues/2730) | 【openEuler 24.03 LTS SP5】Page Offline特性优化需求描  |   PageOffline特性优化,共执行23个用例,6.6和5.10内核各8条用例,覆盖功能测试和DFX测试;4.19内核7条用例,仅涉及功能测试,发现问题已解决，回归通过，无遗留风险，整体质量良好  |   <font color=green>█</font>   | | NA |
-| [2731](https://atomgit.com/openeuler/release-management/issues/2731) | 【openEuler 24.03 LTS SP5】匿名内存支持压缩去重  |     |       |     | NA | |                                                                             
+| [2731](https://atomgit.com/openeuler/release-management/issues/2731) | 【openEuler 24.03 LTS SP5】匿名内存支持压缩去重  |   共执行7个用例，覆盖了功能接口输入正确性测试，接口为功能开关接口，只涉及简单开关参数，已在接口功能测试覆盖，不涉及模糊测试，经过3*24h的长稳测试，未发现问题，无遗留风险，整体质量良好  |   <font color=green>█</font>     |     | NA | |                                                                             
 
 <font color=red>●</font>： 表示特性不稳定，风险高
 
@@ -485,9 +483,9 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 
 ### 4.3.1 安全测试
 
-openEuler-24.03-LTS-SP5 版本安全测试已完成【2.2-版本安全测试项目】的所有安全测试。所有项目均已完成分析和评估，遗留问题均已闭环，无风险。
+openEuler-24.03-LTS-SP5 版本安全测试已完成【2.2-版本安全测试项目】的所有安全测试。所有项目均已完成分析和评估
 
-openEuler-24.03-LTS-SP5 版本安全测试已完成。扫描项发现问题均已完成修复与评估, 评审遗留问题已闭环
+风险项：高危漏洞风险挂起数量还有80个，遗留安全委员会&安全技术sig给出最后评审结论
 
 详细报告见[24.03-LTS-SP5版本安全测试报告](https://atomgit.com/openeuler/QA/pull/1605/)
 
@@ -508,20 +506,20 @@ openEuler-24.03-LTS-SP5 版本安全测试已完成。扫描项发现问题均�
 
 # 5   问题单统计
 
-openEuler 24.03-LTS-SP5版本共有效问题460个，其中遗留问题0个，详细分布见下表:
+openEuler 24.03-LTS-SP5版本共有效问题455(arm/x86 366个, loongarch 89个)，其中遗留问题0个，详细分布见下表:
 
-| 测试阶段                            | 有效问题单数 | 挂起问题单数 |     
-| ------------------------------ | ---- | ------ | 
-| openEuler 24.03 LTS SP5  alpha | 71   |   0  |
-| openEuler 24.03 LTS SP5  RC1   | 102  |   0  |
-| openEuler 24.03 LTS SP5  RC2   | 37   |   0  | 
-| openEuler 24.03 LTS SP5  RC3   | 39   |   0  |
-| openEuler 24.03 LTS SP5  RC4   | 26   |   0  | 
-| openEuler 24.03 LTS SP5  RC5   | 118   |  0    |
-| openEuler 24.03 LTS SP5 RC6    | 23   |   0 | 
-| openEuler 24.03 LTS SP5 RC7    | 25   |  0 | 
-| openEuler 24.03 LTS SP5 RC8    | 16    | 0 | 
-| openEuler 24.03 LTS SP5 RC9    | 3   |   0|
+| 测试阶段          | 有效问题单数（arm/x86）| 有效问题单数(loongarch) | 挂起问题单数 |     
+| ------------------------------ | ---- | ------ | ------ | 
+| openEuler 24.03 LTS SP5  alpha | 68   |3|   0  |
+| openEuler 24.03 LTS SP5  RC1   | 91  | 11 | 0  |
+| openEuler 24.03 LTS SP5  RC2   | 29   | 8 | 0  | 
+| openEuler 24.03 LTS SP5  RC3   | 20   | 19 | 0  |
+| openEuler 24.03 LTS SP5  RC4   | 4   |  22| 0  | 
+| openEuler 24.03 LTS SP5  RC5   | 101   | 17 |  0    |
+| openEuler 24.03 LTS SP5 RC6    | 16   |  7| 0 | 
+| openEuler 24.03 LTS SP5 RC7    | 19   | 6| 0 | 
+| openEuler 24.03 LTS SP5 RC8    | 16    | 0|0 | 
+| openEuler 24.03 LTS SP5 RC9    | 2   |  1 | 0|
 
 
 # 6 版本测试过程评估
@@ -529,10 +527,24 @@ openEuler 24.03-LTS-SP5版本共有效问题460个，其中遗留问题0个，�
 #### 6.1 问题单分析
 
 
-本次版本测试各迭代从RC1到RC9，每一轮迭代转测前问题解决率符合QA-sig制定的转测质量checklist要求。社区有效issue共计460个，新增issue总体趋势下降, 符合质量预期，风险可控
+本次版本测试各迭代从RC1到RC9，每一轮迭代转测前问题解决率符合QA-sig制定的转测质量checklist要求。社区有效issue共计455个(loongarch发现有效问题89个)，新增issue总体趋势下降, 符合质量预期，风险可控
 
-各阶段问题分析：
+各阶段问题分析(loongarch问题未挂里程碑分析后续补上)：
+1. alpha为开发自验证轮次，测试未提前介入，全部为next分支保障软件包正常发布发现的构建问题68个
+2. rc1发现问题多为os通用场景测试发现问题，其中67个降级问题为软件版本变更检查专项发现，即检查前序版本的代码变动是否在当前版本继承，即当前版本软件包版本号不能低于上一个发行版本，保证代码不漏合；包管理及单包问题11个，另外少量构建问题
+3. rc2-rc4由于新需求基本未转测试，仅发现少量新增需求问题7个，继承需求启动测试后发现问题10+，另构建安装类问题20+，安全专项问题6个，单包问题5个
+4. rc5-rc7新需求开始大量转测，集中暴露新需求问题94个，继承需求发现问题27
+5. rc7阶段构建问题10个，少量继承需求、新需求问题开始明显收敛，rc7转测试需求多但新需求问题少原因为生态类需求及性能优化需求
+6. rc8资料测试发现了几个文档问题及包管理问题
+7. rc9 2个问题为继承需求（1）构建问题（1）
 
+TOP问题分析和改进
+
+TOP1: 构建失败问题，占比31.4% TOP2: 新需求问题，占比27.6% TOP3:降级问题 18.3%
+
+——针对构建失败和降级问题：LTS版本自SP5起，在next主干开发分支冻结后拉取版本分支，冻结后仅接受通过sync合入的方式，该机制可有效避免因代码未及时回合到next主干而导致的构建失败和版本降级问题。相关改进效果预计在下一个SP版本中体现
+
+——针对新需求问题：当前问题较集中于沙箱生态需求、actrail可观测系统框架等模块，已在推进质量加固以保障需求问题持续收敛，后续将组织转侧质量等回溯分析，推动研发前端改进，从源头降低需求缺陷流入
 
 
 #### 6.2 OS集成测试迭代版本基线
