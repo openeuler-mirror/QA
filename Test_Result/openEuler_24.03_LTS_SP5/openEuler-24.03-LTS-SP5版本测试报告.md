@@ -11,6 +11,7 @@
 | 2026/12/24 | 1.0.1    | 新增Loongarch64测试结果                    | liqianwen  |
 | 2026/12/25 | 1.0.2    | 刷新新需求结论                   | linqian0322  |
 | 2026/12/28 | 1.0.3    | 补充Loongarch64问题分析结论                   | liqianwen  |
+| 2026/12/30 | 1.0.4   | 刷新遗留问题结论                   | linqian0322  |
 
 
 摘要：
@@ -277,8 +278,8 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 |66| virtcca: 支持virtCCA机密虚机热迁移    |	sig-kernel,virt  |继承已有测试能力，主要覆盖功能测试、可靠性测试、性能测试，功能重点覆盖不同虚机规格、数量热迁移执行，业务不中断，可靠性重点覆盖迁移前可用资源检查、迁移失败源虚机恢复、并发/反复迁移稳定性、内存完整性检查等|<font color=green>█</font> | | NA |
 |67| 集成openGauss 6.0.0 LTS企业版   |sig-DB   |	重点验证openGauss 6.0.0数据库系统工具、SQL功能、数据库升级、兼容B库模块等功能测试  |<font color=green>█</font> | | NA |
 |68| 海光CSV3支持（支持主机创建CSV3虚拟机，支持虚拟机中运行内核）     |sig-kernel |	重点验证CSV3虚拟机的不同启动方式，覆盖功能、稳定性、兼容性测试 |<font color=green>█</font> | | NA |
-|69| OVMF_CODE.fd支持CSV1/2/3开箱即用 |  sig-edk2     |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证普通/CSV1/CSV2/CSV3虚拟机启动是否正常、在各种配置下混合启动是否正常以及虚拟机循环启动的压力测试是否正常，部分功能问题修改未在版本冻结前合入|  <font color=red>●</font>| NA |
-|70| OVMF.fd支持CSV1/2/3开箱即用 |  sig-edk2 |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证Kernel Direct Boot方式或机密计算全磁盘加密方案启动CSV1、CSV2、CSV3虚拟机的功能测试及多种类型海光机密虚拟机同时启动的功能稳定性，部分功能问题修改未在版本冻结前合入 |<font color=red>●</font>| | NA |
+|69| OVMF_CODE.fd支持CSV1/2/3开箱即用 |  sig-edk2     |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证普通/CSV1/CSV2/CSV3虚拟机启动是否正常、在各种配置下混合启动是否正常以及虚拟机循环启动的压力测试是否正常;部分功能验证不通过；影响范围：全磁盘加密启动必现失败，OVMF.fd 全盘加密开箱即用场景不可用；部分场景功能概率失败，稳定性受影响，详见[测试报告](https://atomgit.com/openeuler/QA/pull/1652/) 经评估不影响x86架构其他机型功能，风险可接受，后续update合入解决|  <font color=red>●</font>| |NA |
+|70| OVMF.fd支持CSV1/2/3开箱即用 |  sig-edk2 |继承已有测试能力，主要覆盖功能测试和稳定性测试，验证Kernel Direct Boot方式或机密计算全磁盘加密方案启动CSV1、CSV2、CSV3虚拟机的功能测试及多种类型海光机密虚拟机同时启动的功能稳定性；部分功能验证不通过；影响范围：全磁盘加密启动必现失败，OVMF.fd 全盘加密开箱即用场景不可用；部分场景功能概率失败，稳定性受影响，详见[测试报告](https://atomgit.com/openeuler/QA/pull/1652/) 经评估不影响x86架构其他机型功能，风险可接受，后续update合入解决 |<font color=red>●</font>| | NA |
 |71| 新的psp/ccp device id支持 |  sig-kernel/sig-qemu | 继承已有测试能力，主要覆盖海光可信功能验证|<font color=green>█</font>| | NA |
 |72| 可信功能内核驱动剥离sev依赖  |sig-kernel  |    继承已有测试能力，主要覆盖海光可信功能验证|<font color=green>█</font>| | NA |
 |73| vTKM 性能优化  |sig-kernel  |   继承已有测试能力，主要覆盖普通虚拟机和CSV虚拟机下的TKM功能验证，性能测试验证,内密钥的SM2签名、SM2解密、SM4加密、SM4解密等功能|<font color=green>█</font>| | NA |
@@ -345,14 +346,14 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 | [2612](https://atomgit.com/openeuler/release-management/issues/2612) | ffmpeg库：RISC-V架构优化   |  验证FFmpeg源码在RISC-V服务器上的适配构建、汇编单元验证和命令行功能;主要覆盖功能、兼容性和性能测试等，发现问题已逐一确认，无阻塞问题，特性验证通过    ||<font color=green>█</font>| NA |                          
 | [2613](https://atomgit.com/openeuler/release-management/issues/2613) | openssl库：RISC-V架构的系列优化|  验证OpenSSL源码在RISC-V环境上的适配构建、正确性测试和RSA2048、SM2、AES-128-CBC、SM4-CBC、SM4-XTS、SHA256性能；主要覆盖功能测试、兼容性测试和性能测试；发现问题已逐一确认，无阻塞问题，特性验证通过    |  |<font color=green>█</font>| NA |                          
 | [2614](https://atomgit.com/openeuler/release-management/issues/2614) | isa-l库：CRC算法和adler算法在RISC-V架构的优化 |  验证ISA-L 2.30.0-8适配补丁在RISC-V环境上的原生构建及应用成功；主要覆盖功能、兼容性和性能测试等，发现问题已逐一确认，无阻塞问题，特性验证通过 |  |<font color=green>█</font>|NA | 
-| [2634](https://gitcode.com/openeuler/release-management/issues/2634) | 内生国密核心组件 |  需求未评审，需求交付情况未知   |       |     |NA | 
+| [2634](https://gitcode.com/openeuler/release-management/issues/2634) | 内生国密核心组件 |  共执行681个用例，验证host、虚拟机、容器、虚机容器场景下CA/TA应用基本功能、可靠性；主要涵盖了多场景下CA/TA正常任务执行、可靠性、兼容性，发现问题已解决，回归通过，无遗留风险，整体质量良好   |     <font color=green>█</font>    |     |NA | 
 | [2635](https://atomgit.com/openeuler/release-management/issues/2635) | 非临时存储（Non-temporal Store，NT Store）优化拓展 |  共计执行17测试，验证候选包功能测试、多线程场景优化的果，覆盖功能测试、兼容性测试、性能测试和可靠性测试等，未发现问题，功能正确性及已测场景下的优化效果评估达成目标  |         <font color=green>█</font>   | | NA |
-| [2636](https://atomgit.com/openeuler/release-management/issues/2636) | 回移 Cache Aware Scheduling（CAS）特性 |  共计执行 31 项独立定向测试，覆盖 C/C++/Fortran 三语言基础冒烟测试、全部七组优化及 Patch462 对应的编译参数、向量化决策、汇编形态、ELF 符号可见性、跨语言动态库链接与运行结果校验。本轮测试范围内功能符合预期，未发现新增功能缺陷。   |     <font color=green>█</font>    | | NA |
+| [2636](https://atomgit.com/openeuler/release-management/issues/2636) | 回移 Cache Aware Scheduling（CAS）特性 |  需求未交付   |        | | NA |
 | [2637](https://atomgit.com/openeuler/release-management/issues/2637) | GCC: 海光C86-4G-M4/6/7/8架构支持 |  共执行 3 个补丁自带用例对应检查及 19 项功能验证，主要覆盖 `-march`/`-mtune` 选项、`-march=native`/`-mtune=native` 识别、`__builtin_cpu_is` 识别、target attribute 及多版本函数分派测试，全部通过，未发现问题，无遗留风险，整体质量良好   |         <font color=green>█</font>    | | NA|
-| [2639](https://atomgit.com/openeuler/release-management/issues/2639) | GCC：向量化以及IRA等优化backport与正确性修复同步  |  需求未交付   |       |     | NA| |                                             
+| [2639](https://atomgit.com/openeuler/release-management/issues/2639) | GCC：向量化以及IRA等优化backport与正确性修复同步  |  共计执行 31 项独立定向测试，覆盖 C/C++/Fortran 三语言基础冒烟测试、全部七组优化及 Patch462 对应的编译参数、向量化决策、汇编形态、ELF 符号可见性、跨语言动态库链接与运行结果校验。本轮测试范围内功能符合预期，未发现新增功能缺陷。   |    <font color=green>█</font>    |     | NA| |                                             
 | [2638](https://atomgit.com/openeuler/release-management/issues/2638) | 支持hygon CSV3 热迁移 | 共计执行 10 个用例，主要覆盖了测试环境与依赖校验、迁移证书链导出、norm 基线热迁移、CSV1/CSV2/CSV3 热迁移、迁移过程连续性（串口健康检查与全 vCPU 负载探针）、迁移后 SSH/网络恢复、多模式对照判定及异常与参数自洽校验，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好   |    <font color=green>█</font>     |     | NA|                                            |
 | [2640](https://atomgit.com/openeuler/release-management/issues/2640) | 支持用户态VMM直接管理CSV3虚拟机的加密内存和非加密内存  |   共执行 9 个用例（T0–T7b），覆盖基线对照、后端识别、virtio-blk/scsi/net 单设备热插拔（加密内存↔非加密内存切换）、并发热插拔、复跑并发热插拔、释放彻底性、smaps 交叉校验与全局 NPT 更新失败检查，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好  |   <font color=green>█</font>    |     | NA| |                                             
-| [2641](https://atomgit.com/openeuler/release-management/issues/2641) | vTKM支持CSV3虚拟机 |   共计执行 10 个用例，主要覆盖了 vTKM 实例创建与销毁、CSV3 虚拟机绑定 vid 启动、Guest 内 TKM 环境验证与密钥管理/密码运算、多虚拟机密钥空间隔离及异常场景测试，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好  |     <font color=green>█</font>   | | NA|                                            |
+| [2641](https://atomgit.com/openeuler/release-management/issues/2641) | vTKM支持CSV3虚拟机 |   共计执行 10 个用例，主要覆盖了 vTKM 实例创建与销毁、CSV3 虚拟机绑定 vid 启动、Guest 内 TKM 环境验证与密钥管理/密码运算、多虚拟机密钥空间隔离及异常场景测试，全部通过，未发现新增功能缺陷，回归通过，无遗留风险，整体质量良好  |     <font color=green>█</font>   | | NA|              |
 | [2642](https://atomgit.com/openeuler/release-management/issues/2642) | zlib：海光C86-4G/H平台zlib性能优化  |   需求未交付  |       |     | NA | |
 | [2643](https://atomgit.com/openeuler/release-management/issues/2643) | gzip：海光C86-4G/H平台gzip性能优化 |   需求未交付  |       |     | NA | |                                        
 | [2648](https://atomgit.com/openeuler/release-management/issues/2648) | 基于海光平台的snappy压缩库性能优化 |   需求未交付  |       |     | NA | |                                        
@@ -487,6 +488,7 @@ openEuler 24.03 LTS SP5版本详细测试内容包括：
 openEuler-24.03-LTS-SP5 版本安全测试已完成【2.2-版本安全测试项目】的所有安全测试。所有项目均已完成分析和评估
 
 风险项：高危漏洞风险挂起数量还有80个，遗留安全委员会&安全技术sig给出最后评审结论
+--评审结论：在rm例会上各CVE分析结论已同步，评审同意挂起
 
 详细报告见[24.03-LTS-SP5版本安全测试报告](https://atomgit.com/openeuler/QA/pull/1605/)
 
@@ -724,7 +726,3 @@ runltp压力测试时，测试结束后，无法正常返回命令提示符问�
 # 7   附件
 
 ## 遗留问题列表
-
-
-
-
